@@ -60,10 +60,10 @@ const sections = ['home', 'about', 'projects', 'contact'] as const;
   .nav a { display: grid; place-items: center; min-height: 44px; color: var(--muted); font-size: .9rem; font-weight: 650; text-decoration: none; }
   .nav a:hover, .nav a[aria-current] { color: var(--accent); }
   .nav-line {
-    position: absolute; pointer-events: none; left: 0; bottom: 1px; width: 1px; height: 2px; border-radius: 5px;
-    background: var(--blue); transform-origin: left;
-    transform: translateX(var(--nav-x, 0px)) scaleX(var(--nav-width, 0));
-    transition: transform 320ms var(--ease);
+    position: absolute; pointer-events: none; left: 0; bottom: 1px; height: 2px; overflow: hidden;
+    width: var(--nav-max, 0px); background: var(--blue); transform-origin: left;
+    transform: translateX(var(--nav-x, 0px)) scaleX(var(--nav-scale, 0));
+    transition: transform 380ms var(--ease); will-change: transform;
   }
   .language { justify-self: end; border: 1px solid var(--line); border-radius: 999px; padding: 2px; font: 650 .76rem/1 var(--mono); }
   .language a { display: grid; place-items: center; text-decoration: none; border-radius: 999px; min-width: 38px; min-height: 36px; background: transparent; }

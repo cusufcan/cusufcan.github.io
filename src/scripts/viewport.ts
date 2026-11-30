@@ -119,8 +119,17 @@ export function setupViewport(reduced: MediaQueryList, signal: AbortSignal) {
       links.forEach(link => link.removeAttribute('aria-current'));
       active?.setAttribute('aria-current', projectPage ? 'page' : 'location');
     }
-    nav.style.setProperty('--nav-x', `${active?.offsetLeft ?? 0}px`);
-    nav.style.setProperty('--nav-width', String(active?.offsetWidth ?? 0));
+    // The line is drawn at the widest link's real width and only scaled down,
+    // so it never stretches a tiny bitmap into a blurry trail while sliding.
+    const widest = Math.max(1, ...links.map(link => link.offsetWidth));
+    const navValues = {
+      '--nav-max': `${widest}px`,
+      '--nav-x': `${active?.offsetLeft ?? 0}px`,
+      '--nav-scale': String((active?.offsetWidth ?? 0) / widest),
+    };
+    for (const [name, value] of Object.entries(navValues)) {
+      if (nav.style.getPropertyValue(name) !== value) nav.style.setProperty(name, value);
+    }
   }, signal);
 
   document.addEventListener('portfolio:section-change', update, { signal });
