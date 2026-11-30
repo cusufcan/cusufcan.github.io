@@ -8,6 +8,10 @@ palette:
   primary: "#6330A5"
   surface: "#F2E9FC"
   onSurface: "#34204D"
+paletteDark:
+  primary: "#DBB8FF"
+  surface: "#1E1826"
+  onSurface: "#EDDCFF"
 icon: "../../assets/projects/kilo-takibi/kilo-icon.png"
 tagline: {"en": "Weight tracking and trends", "tr": "Kilo takibi ve ağırlık eğilimi"}
 summary: {"en": "Log your weight, follow changes over time and keep track of your goal.", "tr": "Kilonu kaydet, zaman içindeki değişimi gör ve hedefine ne kadar yaklaştığını takip et."}

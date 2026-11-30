@@ -2,9 +2,21 @@
   color-scheme: light;
   --paper: #f6f8fc; --white: #fff; --ink: #152238; --muted: #465871;
   --line: #cfd9e7; --neutral: #edf2f9; --stage: #e9eff8; --dot: #bbcadd;
-  --blue: #244e8a; --accent: var(--blue); --focus: var(--blue);
+  --blue: #244e8a; --on-blue: #fff; --accent: var(--blue); --focus: var(--blue);
+  /* Surfaces that used to be fixed light tints in the hero and marquee. */
+  --pill: #e5edf8; --art: #ebf1fa; --orbit: #acbdd6; --bar: #f1f5fb; --hover: #dce6f4; --bullet: #849ab9;
+  --shine: .18;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+/* data-color is set before first paint by the inline script in SiteLayout. */
+:root[data-color="dark"] {
+  color-scheme: dark;
+  --paper: #0f1724; --white: #172131; --ink: #e6ecf5; --muted: #a6b4c8;
+  --line: #2a3850; --neutral: #1c2738; --stage: #152031; --dot: #34445e;
+  --blue: #8fb4ec; --on-blue: #0f1724;
+  --pill: #1f2c40; --art: #141e2d; --orbit: #3a4b66; --bar: #182334; --hover: #26344b; --bullet: #5d7090;
+  --shine: .08;
 }
 body[data-page="project"] {
   --paper: var(--tone); --ink: var(--on-tone); --blue: var(--primary);
@@ -15,7 +27,15 @@ body[data-page="project"] {
   --dot: color-mix(in srgb, var(--tone) 67%, var(--primary));
   --line: color-mix(in srgb, var(--tone) 75%, var(--primary));
 }
-body[data-theme="maliyem"] {
+[data-color="dark"] body[data-page="project"] {
+  --on-blue: var(--tone);
+  --muted: color-mix(in srgb, var(--on-tone) 80%, var(--tone));
+  --white: color-mix(in srgb, var(--tone) 90%, var(--on-tone));
+  --neutral: color-mix(in srgb, var(--tone) 86%, var(--primary));
+  --dot: color-mix(in srgb, var(--tone) 60%, var(--primary));
+  --line: color-mix(in srgb, var(--tone) 72%, var(--primary));
+}
+:root:not([data-color="dark"]) body[data-theme="maliyem"] {
   --muted: #68384a; --white: #fff8fa; --neutral: #f8dde6; --stage: #f6dce5;
   --dot: #ddb2c2; --line: #dfbcc9;
 }

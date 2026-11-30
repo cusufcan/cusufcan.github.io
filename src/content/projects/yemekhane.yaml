@@ -9,6 +9,10 @@ palette:
   primary: "#393C87"
   surface: "#ECEEFF"
   onSurface: "#25264D"
+paletteDark:
+  primary: "#BEC2FF"
+  surface: "#191A2E"
+  onSurface: "#E1E0FF"
 icon: "../../assets/projects/yemekhane/yemekhane-icon.png"
 tagline: {"en": "University cafeteria menu", "tr": "Üniversite yemekhane menüsü"}
 summary: {"en": "See what the Tokat Gaziosmanpaşa University cafeteria is serving today or later this week.", "tr": "Tokat Gaziosmanpaşa Üniversitesi yemekhanesinin bugünkü ve haftalık menüsüne bak."}

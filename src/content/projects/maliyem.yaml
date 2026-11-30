@@ -8,6 +8,10 @@ palette:
   primary: "#943851"
   surface: "#FCEBF0"
   onSurface: "#461C2C"
+paletteDark:
+  primary: "#FFB1C3"
+  surface: "#261820"
+  onSurface: "#FBDBE3"
 icon: "../../assets/projects/maliyem/maliyem-icon.png"
 tagline: {"en": "Personal budget and expense tracking", "tr": "Kişisel bütçe ve harcama takibi"}
 summary: {"en": "Track your income, expenses and savings goals in one place.", "tr": "Gelirini, giderini ve birikim hedeflerini tek yerden takip et."}

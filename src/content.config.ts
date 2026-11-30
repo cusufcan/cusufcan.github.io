@@ -14,6 +14,7 @@ const projects = defineCollection({
     type: z.enum(['android', 'web', 'game', 'other']),
     frame: z.enum(['phone', 'browser', 'game']),
     palette: z.object({ primary: hex, surface: hex, onSurface: hex }),
+    paletteDark: z.object({ primary: hex, surface: hex, onSurface: hex }).optional(),
     icon: image(),
     screens: z.array(z.object({
       src: image(),

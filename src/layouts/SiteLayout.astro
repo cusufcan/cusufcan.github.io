@@ -27,7 +27,7 @@ const en = path;
 const tr = localizedPath('tr', path === '/404.html' ? '/404/' : path);
 const canonical = new URL(locale === 'en' ? en : tr, Astro.site);
 const isHome = path === '/';
-const colors = project ? projectColors(project.data.palette) : undefined;
+const colors = project ? projectColors(project.data) : undefined;
 ---
 <!doctype html>
 <html lang={locale}>
@@ -47,6 +47,44 @@ const colors = project ? projectColors(project.data.palette) : undefined;
     <meta property="og:image:alt" content={imageAlt ?? t.homeTitle} />
     <meta property="og:url" content={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f6f8fc" />
+    <script is:inline>
+      // Runs before first paint: a saved choice wins, otherwise the system theme.
+      (() => {
+        const root = document.documentElement;
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+        const apply = () => {
+          const color = saved() ?? (system.matches ? 'dark' : 'light');
+          root.dataset.color = color;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color === 'dark' ? '#0f1724' : '#f6f8fc');
+          document.querySelectorAll('[data-theme-toggle]').forEach(button => button.setAttribute('aria-pressed', String(color === 'dark')));
+        };
+        apply();
+        if (window.themeReady) return;
+        window.themeReady = true;
+        system.addEventListener('change', apply);
+        document.addEventListener('DOMContentLoaded', apply);
+        document.addEventListener('astro:after-swap', apply);
+        document.addEventListener('click', event => {
+          if (!event.target.closest?.('[data-theme-toggle]')) return;
+          try { localStorage.setItem('theme', root.dataset.color === 'dark' ? 'light' : 'dark'); } catch {}
+          // The new theme grows out of the button as a circle over the old one.
+          if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+          const box = event.target.closest('[data-theme-toggle]').getBoundingClientRect();
+          const x = box.left + box.width / 2;
+          const y = box.top + box.height / 2;
+          const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+          root.classList.add('theme-switch');
+          const transition = document.startViewTransition(apply);
+          transition.ready.then(() => root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 650, easing: 'cubic-bezier(.22, 1, .36, 1)', pseudoElement: '::view-transition-new(root)' },
+          ));
+          transition.finished.finally(() => root.classList.remove('theme-switch'));
+        });
+      })();
+    </script>
     {locale === 'en' && isHome && (
       <script is:inline>
         try {

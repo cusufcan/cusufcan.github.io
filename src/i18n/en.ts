@@ -5,6 +5,7 @@ const en = {
   skip: "Skip to content",
   navigation: "Main navigation",
   language: "Language",
+  darkTheme: "Dark theme",
   home: "Home",
   about: "About",
   projects: "Projects",

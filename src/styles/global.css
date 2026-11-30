@@ -29,7 +29,7 @@ svg { display: block; }
   transition: transform 220ms var(--ease);
 }
 .button { padding: .55rem 1.06rem; }
-.button.primary { background: var(--blue); border-color: var(--blue); color: #fff; transform: translate(var(--mx, 0px), var(--my, 0px)); }
+.button.primary { background: var(--blue); border-color: var(--blue); color: var(--on-blue); transform: translate(var(--mx, 0px), var(--my, 0px)); }
 .button:not(.primary):hover, .socials a:hover { background: var(--neutral); border-color: var(--blue); }
 .button svg, .socials svg, .project-links svg, .contact-link svg { width: 18px; height: 18px; flex: none; }
 .ripple { position: absolute; width: var(--size); height: var(--size); border-radius: 50%; background: currentColor; pointer-events: none; animation: ripple 550ms var(--ease) both; }
@@ -56,6 +56,8 @@ main[data-section-jump] :is(.sticky-slide, .accent-layer, .heading-base) { trans
 ::view-transition-group(*) { animation-duration: 360ms; animation-timing-function: var(--ease); }
 ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 310ms; object-fit: cover; object-position: top; }
 ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 230ms; }
+/* Theme switch: the old page stays put, the new one is revealed by a circle (SiteLayout script). */
+.theme-switch::view-transition-old(root), .theme-switch::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 @media (max-width: 950px) { .wrap { width: calc(100% - 56px); } }
 @media (max-width: 740px) { .wrap { width: calc(100% - 36px); } }
 @media (max-width: 350px) { .wrap { width: calc(100% - 26px); } }
@@ -83,13 +85,13 @@ h2.scrambling > .scrambled-text {
 }
 .project-curtain {
   display: none; position: fixed; z-index: 100; inset: 0;
-  pointer-events: none; background: var(--curtain-color, #244e8a); transform: scaleY(0);
+  pointer-events: none; background: var(--curtain-color, var(--blue)); transform: scaleY(0);
 }
 .project-curtain[data-covering] { display: block; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .button.primary:hover::after, .demo-action:hover::after {
     content: ""; position: absolute; inset: 0 auto 0 0; width: 20%;
-    pointer-events: none; background: #fff; opacity: .18;
+    pointer-events: none; background: #fff; opacity: var(--shine);
     animation: button-sheen 500ms ease-out both;
   }
   .demo-action { position: relative; overflow: hidden; }

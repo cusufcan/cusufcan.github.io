@@ -6,7 +6,7 @@ import ProjectLinks from '../components/ProjectLinks.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Contact from '../components/Contact.astro';
 import { localizedPath, messages, type Locale } from '../i18n';
-import { getProjects, hasProjectDemo, projectPath, projectScreens, type Project } from '../projects';
+import { getProjects, hasProjectDemo, projectAccent, projectPath, projectScreens, type Project } from '../projects';
 
 interface Props { locale: Locale; project: Project }
 const { locale, project } = Astro.props;
@@ -59,7 +59,7 @@ const image = await getImage({ src: data.icon, width: Math.min(data.icon.width, 
         <h2 id="other-title">{t.otherProjects}</h2>
         <ul class="related">
           {others.map(item => (
-            <li><a class="button" href={projectPath(item, locale)} data-project-link={item.data.palette.primary}>
+            <li><a class="button" href={projectPath(item, locale)} data-project-link={projectAccent(item.data)}>
               <Image src={item.data.icon} width={64} format="webp" alt="" />{item.data.name}
             </a></li>
           ))}

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import ProjectFrame from './ProjectFrame.astro';
 import ProjectLinks from './ProjectLinks.astro';
-import { hasProjectDemo, projectPath, projectColors, type Project } from '../projects';
+import { hasProjectDemo, projectPath, projectColors, projectAccent, type Project } from '../projects';
 import { messages, type Locale } from '../i18n';
 interface Props { project: Project; locale: Locale; inlinePreview?: boolean }
 const { project, locale, inlinePreview = false } = Astro.props;
@@ -11,11 +11,11 @@ const t = messages[locale];
 const hasVisual = hasProjectDemo(project) || data.screens?.length;
 ---
 <article class="project reveal" class:list={{ 'inline-preview': inlinePreview }} data-card={id} id={`${id}-project`}
-  style={projectColors(data.palette)}>
+  style={projectColors(data)}>
   <div class="app-identity">
     <Image class="app-icon" src={data.icon} width={128} format="webp" alt="" />
     <div>
-      <h3><a class="card-link" href={projectPath(project, locale)} data-project-link={data.palette.primary}>
+      <h3><a class="card-link" href={projectPath(project, locale)} data-project-link={projectAccent(data)}>
         {data.name}<span class="sr-only"> · {t.viewProject}</span>
       </a></h3>
       {data.tagline && <p>{data.tagline[locale]}</p>}

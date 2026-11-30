@@ -54,7 +54,7 @@ const previews = projects.filter(({ data }) => data.type === 'android' && data.f
           <div class="app-picker" role="group" aria-label={t.appPreviews}>
             {previews.map((project, index) => (
               <button type="button" data-slide={index} aria-pressed={index === 0 ? 'true' : 'false'}
-                style={projectColors(project.data.palette)}>
+                style={projectColors(project.data)}>
                 <Image src={project.data.icon} width={40} format="webp" alt="" />
                 {project.data.shortName ?? project.data.name}
               </button>
@@ -91,7 +91,7 @@ const previews = projects.filter(({ data }) => data.type === 'android' && data.f
   }
   .word-window :global(span) {
     grid-area: 1 / 1; visibility: hidden; padding: .3rem .75rem; white-space: nowrap; text-align: center;
-    background: #e5edf8; border-radius: 999px;
+    background: var(--pill); border-radius: 999px;
   }
   .word-window :global(.word-current) { visibility: visible; }
   .hero-summary { color: var(--muted); max-width: 47ch; font-size: clamp(1rem, 1.3vw, 1.125rem); }
@@ -99,16 +99,16 @@ const previews = projects.filter(({ data }) => data.type === 'android' && data.f
   .actions { margin-top: 1.5rem; }
   .socials { margin-top: 1.2rem; }
   .socials a { width: 44px; min-height: 44px; }
-  .hero-art { display: grid; grid-template-rows: 1fr auto; min-width: 0; background: #ebf1fa; }
+  .hero-art { display: grid; grid-template-rows: 1fr auto; min-width: 0; background: var(--art); }
   .hero-figure {
     position: relative; display: grid; place-items: center; container-type: inline-size; min-height: clamp(410px, 39vw, 550px); padding: 24px 0;
     perspective: 1000px;
   }
-  .orbit { position: absolute; inset: 0; pointer-events: none; width: 100%; height: 100%; color: #acbdd6; }
+  .orbit { position: absolute; inset: 0; pointer-events: none; width: 100%; height: 100%; color: var(--orbit); }
   .hero-figure :global(.phone) { z-index: 1; --phone-width: clamp(140px, 43cqw, 223px); translate: 0 var(--parallax, 0px); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 210ms var(--ease); }
   .hero-controls {
     position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: .25rem;
-    border-top: 1px solid var(--line); padding: 5px 12px; background: #f1f5fb;
+    border-top: 1px solid var(--line); padding: 5px 12px; background: var(--bar);
     border-radius: 0 0 calc(var(--stage-radius) - var(--stage-border)) calc(var(--stage-radius) - var(--stage-border));
   }
   .app-picker { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; gap: 3px; }
@@ -119,7 +119,7 @@ const previews = projects.filter(({ data }) => data.type === 'android' && data.f
   .app-picker button { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; padding: .33rem .64rem; line-height: 1.15; }
   .app-picker img { width: 20px; height: 20px; flex: none; border-radius: 6px; }
   .app-picker button[aria-pressed="true"] { background: var(--tone); color: var(--on-tone); }
-  .app-picker button:hover, .motion-toggle:hover { background: #dce6f4; }
+  .app-picker button:hover, .motion-toggle:hover { background: var(--hover); }
   .motion-toggle { flex: none; display: grid; place-items: center; color: var(--blue); }
   .motion-toggle :global(svg) { width: 17px; height: 17px; }
   @media (max-width: 950px) {

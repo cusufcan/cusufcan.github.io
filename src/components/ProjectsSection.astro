@@ -2,7 +2,7 @@
 import ProjectFrame from './ProjectFrame.astro';
 import ProjectCard from './ProjectCard.astro';
 import { messages, type Locale } from '../i18n';
-import { hasProjectDemo, projectColors, projectPath, type Project } from '../projects';
+import { hasProjectDemo, projectAccent, projectColors, projectPath, type Project } from '../projects';
 interface Props { projects: Project[]; locale: Locale }
 const { projects, locale } = Astro.props;
 const featured = projects.filter(project => project.data.featured);
@@ -18,7 +18,7 @@ const firstDemo = first && hasProjectDemo(first);
         <h2 id="projects-title" tabindex="-1" aria-label={t.featured}>
           <span class="heading-base">{t.featured}</span>
           {featured.map(({ id, data }) => (
-            <span class="accent-layer" aria-hidden="true" data-accent-for={id} style={{ color: data.palette.primary }}>{t.featured}</span>
+            <span class="accent-layer" aria-hidden="true" data-accent-for={id} style={{ color: projectAccent(data) }}>{t.featured}</span>
           ))}
         </h2>
       </div>
@@ -35,14 +35,14 @@ const firstDemo = first && hasProjectDemo(first);
                   <div class="sticky-slide" class:list={{ current: index === 0 }} data-sticky-slide={project.id}
                     data-demo-path={hasProjectDemo(project) ? `${projectPath(project, locale)}#demo` : undefined}
                     data-demo-name={project.data.name}
-                    inert={index !== 0} style={projectColors(project.data.palette)}>
+                    inert={index !== 0} style={projectColors(project.data)}>
                     <div class="sticky-device" data-image-mask><ProjectFrame {project} {locale} decorative /></div>
                   </div>
               ))}
               {featured.some(hasProjectDemo) && (
                 <a class="sticky-demo-link" data-sticky-demo
                   href={firstDemo ? `${projectPath(first, locale)}#demo` : undefined}
-                  data-project-link={firstDemo ? first.data.palette.primary : undefined} hidden={!firstDemo}>
+                  data-project-link={firstDemo ? projectAccent(first.data) : undefined} hidden={!firstDemo}>
                   {t.tryDemo}<span class="sr-only" data-sticky-demo-name>{firstDemo && ` · ${first.data.name}`}</span>
                 </a>
               )}

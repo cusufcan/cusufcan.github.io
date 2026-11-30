@@ -7,6 +7,7 @@ export default {
   skip: "İçeriğe geç",
   navigation: "Ana menü",
   language: "Dil",
+  darkTheme: "Koyu tema",
   home: "Ana sayfa",
   about: "Hakkımda",
   projects: "Projeler",

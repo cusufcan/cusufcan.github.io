@@ -11,8 +11,21 @@ export function projectPath(project: Project, locale: Locale) {
   return localizedPath(locale, `/projects/${project.id}/`);
 }
 
-export function projectColors({ primary, surface, onSurface }: Palette) {
-  return { '--primary': primary, '--tone': surface, '--on-tone': onSurface };
+// Each color follows the system theme through CSS light-dark(); the phone
+// screens keep the light palette because the screenshots are light.
+const themed = (light: string, dark?: string) => dark ? `light-dark(${light}, ${dark})` : light;
+
+export function projectAccent({ palette, paletteDark }: Project['data']) {
+  return themed(palette.primary, paletteDark?.primary);
+}
+
+export function projectColors(data: Project['data']) {
+  const { palette, paletteDark } = data;
+  return {
+    '--primary': projectAccent(data),
+    '--tone': themed(palette.surface, paletteDark?.surface),
+    '--on-tone': themed(palette.onSurface, paletteDark?.onSurface),
+  };
 }
 
 export function projectScreens(project: Project, locale: Locale) {

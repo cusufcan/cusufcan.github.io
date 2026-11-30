@@ -42,13 +42,15 @@ export function setupDotGrid(
       const startX = Math.floor((mouseX - radius - originX) / spacing);
       const startY = Math.floor((mouseY - radius - originY) / spacing);
       const steps = Math.ceil(radius * 2 / spacing);
+      // Follows the theme: the dots take the current --blue token.
+      context.fillStyle = getComputedStyle(host).getPropertyValue('--blue').trim() || '#244e8a';
       for (let i = startX; i <= startX + steps; i++) {
         for (let j = startY; j <= startY + steps; j++) {
           const x = originX + i * spacing;
           const y = originY + j * spacing;
           const weight = 1 - Math.hypot(x - mouseX, y - mouseY) / radius;
           if (weight <= 0) continue;
-          context.fillStyle = `rgba(36,78,138,${weight * .7})`;
+          context.globalAlpha = weight * .7;
           context.beginPath();
           context.arc(x, y, 1 + weight * 1.6, 0, Math.PI * 2);
           context.fill();

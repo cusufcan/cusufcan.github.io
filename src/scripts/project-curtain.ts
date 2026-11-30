@@ -47,8 +47,9 @@ export function setupProjectCurtain() {
       const element = document.querySelector<HTMLElement>('[data-project-curtain]');
       if (!element) return;
       const origin = rect && !back ? clamp(rect.top + rect.height / 2, 0, innerHeight) : innerHeight;
-      element.style.setProperty('--curtain-color', back ? '#244e8a'
-        : link?.dataset.projectLink || preparation.newDocument.body.style.getPropertyValue('--primary') || '#244e8a');
+      const home = getComputedStyle(document.documentElement).getPropertyValue('--blue').trim() || '#244e8a';
+      element.style.setProperty('--curtain-color', back ? home
+        : link?.dataset.projectLink || preparation.newDocument.body.style.getPropertyValue('--primary') || home);
       element.style.transformOrigin = `50% ${origin}px`;
       element.setAttribute('data-covering', '');
       const animation = element.animate({ transform: ['scaleY(0)', 'scaleY(1)'] }, {
