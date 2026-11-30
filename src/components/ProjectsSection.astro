@@ -1,0 +1,107 @@
+---
+import ProjectFrame from './ProjectFrame.astro';
+import ProjectCard from './ProjectCard.astro';
+import { messages, type Locale } from '../i18n';
+import { hasProjectDemo, projectColors, projectPath, type Project } from '../projects';
+interface Props { projects: Project[]; locale: Locale }
+const { projects, locale } = Astro.props;
+const featured = projects.filter(project => project.data.featured);
+const others = projects.filter(project => !project.data.featured);
+const t = messages[locale];
+const first = featured[0];
+const firstDemo = first && hasProjectDemo(first);
+---
+<section class="wrap section-space" id="projects" tabindex="-1" aria-labelledby="projects-title">
+  <div class="featured-runway">
+    <div class="featured-pin">
+      <div class="section-heading reveal">
+        <h2 id="projects-title" tabindex="-1" aria-label={t.featured}>
+          <span class="heading-base">{t.featured}</span>
+          {featured.map(({ id, data }) => (
+            <span class="accent-layer" aria-hidden="true" data-accent-for={id} style={{ color: data.palette.primary }}>{t.featured}</span>
+          ))}
+        </h2>
+      </div>
+      {featured.length > 0 && (
+        <>
+          <div class="project-grid">
+            <div class="project-window">
+              <div class="project-list featured-list">
+                {featured.map(project => <ProjectCard {project} {locale} />)}
+              </div>
+            </div>
+            <figure class="sticky-project dot-stage">
+              {featured.map((project, index) => (
+                  <div class="sticky-slide" class:list={{ current: index === 0 }} data-sticky-slide={project.id}
+                    data-demo-path={hasProjectDemo(project) ? `${projectPath(project, locale)}#demo` : undefined}
+                    data-demo-name={project.data.name}
+                    inert={index !== 0} style={projectColors(project.data.palette)}>
+                    <div class="sticky-device" data-image-mask><ProjectFrame {project} {locale} decorative /></div>
+                  </div>
+              ))}
+              {featured.some(hasProjectDemo) && (
+                <a class="sticky-demo-link" data-sticky-demo
+                  href={firstDemo ? `${projectPath(first, locale)}#demo` : undefined}
+                  data-project-link={firstDemo ? first.data.palette.primary : undefined} hidden={!firstDemo}>
+                  {t.tryDemo}<span class="sr-only" data-sticky-demo-name>{firstDemo && ` · ${first.data.name}`}</span>
+                </a>
+              )}
+            </figure>
+          </div>
+          <div class="gallery-progress" aria-hidden="true"></div>
+        </>
+      )}
+    </div>
+  </div>
+  {others.length > 0 && (
+    <section class="other-projects" aria-labelledby="other-projects-title">
+      <div class="section-heading reveal"><h2 id="other-projects-title">{t.otherProjects}</h2></div>
+      <div class="project-list other-list">
+        {others.map(project => <ProjectCard {project} {locale} inlinePreview />)}
+      </div>
+    </section>
+  )}
+</section>
+<style>
+  #projects-title { display: grid; color: var(--blue); }
+  #projects-title span { grid-area: 1 / 1; }
+  .heading-base { transition: opacity 320ms; }
+  #projects-title:has(.accent-layer.current) .heading-base { opacity: 0; }
+  .project-grid { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr); align-items: start; gap: clamp(.9rem, 3.2vw, 2.5rem); }
+  .project-list { display: grid; gap: 18px; min-width: 0; }
+  .sticky-project {
+    position: sticky; top: calc(var(--header-height, 65px) + 16px);
+    display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: min(540px, 72vh);
+  }
+  .sticky-slide {
+    grid-area: 1 / 1; display: grid; grid-template-rows: 1fr;
+    --slide-radius: calc(var(--stage-radius) - var(--stage-border)); border-radius: var(--slide-radius); padding: 14px 14px 0;
+    background: var(--tone); opacity: 0; transition: opacity 320ms;
+  }
+  .sticky-slide::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, var(--dot) .85px, transparent 1px) center / 22px 22px; }
+  .sticky-slide.current { opacity: 1; z-index: 1; }
+  .sticky-device { position: relative; display: grid; place-items: center; min-height: 0; padding: 5px 0; --phone-width: clamp(155px, calc((72vh - 125px) * .45), 214px); }
+  .sticky-demo-link { display: inline-grid; position: relative; grid-row: 2; place-self: center; align-items: center; min-height: 44px; padding-inline: .75rem; font: 650 .8rem/1.5 var(--mono); color: var(--active-project, var(--blue)); }
+  .sticky-project:has(.sticky-demo-link:not([hidden])) .sticky-slide { border-end-start-radius: 0; border-end-end-radius: 0; }
+  .sticky-project:has(.sticky-demo-link:not([hidden])) .sticky-slide::before { bottom: -44px; }
+  .gallery-progress { display: none; }
+  .featured-runway[data-pinned]::after { content: ""; display: block; height: var(--gallery-distance, 0px); }
+  .featured-runway[data-pinned] .featured-pin { position: sticky; top: var(--pin-top); }
+  .featured-runway[data-pinned] .project-window { overflow: clip; padding: 24px 26px; margin: -2px -26px 0; }
+  .featured-runway[data-pinned] .featured-list { position: relative; display: flex; gap: 52px; transform: translateX(var(--gallery-x, 0px)); }
+  .featured-runway[data-pinned] .featured-list > :global(.project) { flex: 0 0 100%; }
+  .featured-runway[data-pinned] .sticky-project { position: relative; top: auto; }
+  .featured-runway[data-pinned] .gallery-progress { display: block; height: 3px; margin-top: .85rem; background: var(--line); }
+  .gallery-progress::before { content: ""; display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--gallery-progress, 0)); }
+  @media (max-height: 690px) {
+    .featured-runway[data-pinned] .section-heading { margin-bottom: .7rem; }
+    .featured-runway[data-pinned] .section-heading h2 { font-size: clamp(2.4rem, 7vh, 3.6rem); }
+    .featured-runway[data-pinned] .featured-list > :global(.project) { min-height: 0; padding-block: 1rem; }
+  }
+  .other-projects { margin-top: 2.5rem; }
+  .other-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  @media (max-width: 740px) {
+    .project-grid { grid-template-columns: minmax(0, 1fr); }
+    .sticky-project { display: none; }
+  }
+</style>

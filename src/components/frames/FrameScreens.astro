@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import type { FrameProps } from './types';
+
+interface Props {
+  screens: NonNullable<FrameProps['screens']>;
+  decorative?: boolean;
+  eager?: boolean;
+}
+const { screens, decorative = false, eager = false } = Astro.props;
+---
+{screens.map((screen, index) => (
+  <Image src={screen.src} width={screen.src.width} quality={90} format="webp"
+    alt={decorative ? '' : screen.alt} class:list={['frame-screen', { current: index === 0 }]}
+    aria-hidden={decorative || index !== 0 ? 'true' : undefined} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+))}
+<style>
+  .frame-screen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 430ms ease-out, transform 380ms var(--ease); }
+  .frame-screen.current { opacity: 1; z-index: 1; }
+</style>

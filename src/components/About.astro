@@ -1,0 +1,58 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import Icon from './Icon.astro';
+import Timeline from './Timeline.astro';
+import { messages, type Locale } from '../i18n';
+import { techs } from '../profile';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+const groups = [
+  ['android', 'Android', 'siAndroid'],
+  ['testing', t.skillsTesting, 'check'],
+  ['other', t.skillsOther, 'grid'],
+] as const;
+const skills = groups.map(([id, title, icon]) => [
+  title, icon, techs.filter(tech => tech.skill === id).map(tech => [tech.label?.[locale] ?? tech.name, tech.logo] as const),
+] as const);
+---
+<section class="about section-space wrap" id="about" tabindex="-1" aria-labelledby="about-title">
+  <div class="bio">
+    <div class="reveal">
+      <h2 id="about-title" tabindex="-1">{t.about}</h2>
+      <p>{t.aboutIntro}</p>
+      <p>{t.aboutService}</p>
+      <p>{t.aboutGoal}</p>
+    </div>
+    <section class="skills reveal" aria-labelledby="skills-title">
+      <h3 id="skills-title">{t.skills}</h3>
+      <dl>
+        {skills.map(([title, groupIcon, items]) => (
+          <div class="skill-group">
+            <dt>{groupIcon === 'siAndroid' ? <BrandIcon name={groupIcon} /> : <Icon name={groupIcon} />}{title}</dt>
+            <dd>
+              <ul>{items.map(([label, logo]) => <li>{logo && <BrandIcon name={logo} />}{label}</li>)}</ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+  <Timeline {locale} />
+</section>
+<style>
+  .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.8rem, 6vw, 6rem); }
+  .about h2 { margin-bottom: 1.1rem; }
+  .bio { display: flex; flex-direction: column; gap: 1.7rem; }
+  .bio p { color: var(--muted); max-width: 53ch; }
+  .bio p + p { margin-top: .85rem; }
+  .skills h3 { font-size: 1.55rem; margin-bottom: .65rem; }
+  .skills dl { display: grid; }
+  .skill-group { border-top: 1px solid var(--line); padding-block: .75rem; }
+  .skill-group dt { display: flex; align-items: center; gap: .45rem; font-weight: 700; margin-bottom: .4rem; }
+  .skill-group ul { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+  .skill-group li { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; background: var(--neutral); color: var(--ink); padding: .23rem .65rem; font-size: .82rem; }
+  .skill-group :global(svg) { width: 14px; height: 14px; flex: none; color: var(--blue); }
+  @media (max-width: 740px) { .about { grid-template-columns: minmax(0, 1fr); } }
+</style>

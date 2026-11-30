@@ -1,0 +1,100 @@
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 "Inter Variable", system-ui, sans-serif; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.07; letter-spacing: -.05em; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 5.1vw, 4.4rem); font-weight: 750; }
+h3 { font-size: clamp(1.55rem, 3vw, 2.45rem); }
+a { color: inherit; text-underline-offset: .23em; }
+.top, nav, button, .button, .socials, .word-window, .skill-group li, .marquee, .hero-art,
+.phone, .browser, .game, .demo, .mobile-stage, .sticky-project, .timeline-badge, .footer, img, svg {
+  -webkit-user-select: none; user-select: none;
+}
+img, svg { -webkit-user-drag: none; }
+.demo input { -webkit-user-select: text; user-select: text; }
+img { max-width: 100%; display: block; }
+button { color: inherit; font: inherit; cursor: pointer; }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+[id] { scroll-margin-top: calc(var(--header-height, 77px) + 24px); }
+.wrap { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
+.mono, code { font-family: var(--mono); }
+.eyebrow { color: var(--blue); font: 650 .78rem/1.55 var(--mono); letter-spacing: .085em; text-transform: uppercase; }
+.eyebrow svg { display: inline-block; vertical-align: -.16em; width: 1em; height: 1em; margin-right: .33em; }
+.button, .socials a {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 48px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none;
+  background: var(--white); color: var(--ink); font-size: .9rem; font-weight: 700;
+  transition: transform 220ms var(--ease);
+}
+.button { padding: .55rem 1.06rem; }
+.button.primary { background: var(--blue); border-color: var(--blue); color: #fff; transform: translate(var(--mx, 0px), var(--my, 0px)); }
+.button:not(.primary):hover, .socials a:hover { background: var(--neutral); border-color: var(--blue); }
+.button svg, .socials svg, .project-links svg, .contact-link svg { width: 18px; height: 18px; flex: none; }
+.ripple { position: absolute; width: var(--size); height: var(--size); border-radius: 50%; background: currentColor; pointer-events: none; animation: ripple 550ms var(--ease) both; }
+@keyframes ripple { from { transform: translate(-50%, -50%) scale(0); opacity: .23; } to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+.dot-stage { --stage-radius: 28px; --stage-border: 1px; position: relative; isolation: isolate; overflow: hidden; background: var(--stage); border: var(--stage-border) solid var(--line); border-radius: var(--stage-radius); }
+.section-space { margin-top: clamp(4.5rem, 9vw, 8.5rem); }
+.section-heading { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.6rem; }
+.text-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin-top: .75rem; font-weight: 700; color: var(--blue); }
+.dates { color: var(--blue); font: 600 .8rem/1.5 var(--mono); }
+.intro-item { animation: enter 610ms var(--ease) backwards; animation-delay: var(--delay, 0ms); }
+.name-line span { animation: lift 800ms var(--ease) backwards; animation-delay: var(--delay, 0ms); }
+@keyframes enter { from { opacity: 0; transform: translateY(19px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes lift { from { transform: translateY(110%); } to { transform: translateY(0); } }
+.reveal.reveal-ready { transition: opacity 580ms var(--ease) var(--delay, 0ms), translate 580ms var(--ease) var(--delay, 0ms); }
+.reveal.reveal-ready:not(.shown) { opacity: 0; translate: 0 20px; }
+.dot-stage::before {
+  position: absolute; content: ""; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, var(--dot) .85px, transparent 1px) center / 22px 22px;
+}
+.accent-layer { opacity: 0; transition: opacity 320ms; }
+.accent-layer.current { opacity: 1; }
+main[data-section-jump] :is(.sticky-slide, .accent-layer, .heading-base) { transition: none; }
+.reveal.reveal-ready:focus-within { opacity: 1; translate: none; }
+::view-transition-group(*) { animation-duration: 360ms; animation-timing-function: var(--ease); }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: 310ms; object-fit: cover; object-position: top; }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 230ms; }
+@media (max-width: 950px) { .wrap { width: calc(100% - 56px); } }
+@media (max-width: 740px) { .wrap { width: calc(100% - 36px); } }
+@media (max-width: 350px) { .wrap { width: calc(100% - 26px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal.reveal-ready:not(.shown) { opacity: 1; translate: none; }
+  .button.primary { transform: none; }
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+h2.scrambling { position: relative; color: transparent !important; }
+h2.scrambling > :not(.scrambled-text) { visibility: hidden; }
+h2.scrambling > .scrambled-text {
+  position: absolute; inset: 0; overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mask-ready { transition: opacity 580ms var(--ease), translate 580ms var(--ease); }
+  .mask-ready:not(.mask-shown) { opacity: 0; translate: 0 14px; }
+}
+.project-curtain {
+  display: none; position: fixed; z-index: 100; inset: 0;
+  pointer-events: none; background: var(--curtain-color, #244e8a); transform: scaleY(0);
+}
+.project-curtain[data-covering] { display: block; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button.primary:hover::after, .demo-action:hover::after {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 20%;
+    pointer-events: none; background: #fff; opacity: .18;
+    animation: button-sheen 500ms ease-out both;
+  }
+  .demo-action { position: relative; overflow: hidden; }
+}
+@keyframes button-sheen {
+  from { transform: translateX(-165%) skewX(-19deg); }
+  to { transform: translateX(565%) skewX(-19deg); }
+}

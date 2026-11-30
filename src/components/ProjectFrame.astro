@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import PhoneFrame from './frames/PhoneFrame.astro';
+import FrameScreens from './frames/FrameScreens.astro';
+import BrowserFrame from './frames/BrowserFrame.astro';
+import GameFrame from './frames/GameFrame.astro';
+import type { FrameProps } from './frames/types';
+import { loadProjectDemo, projectScreens, type Project } from '../projects';
+import type { Locale } from '../i18n';
+import '../styles/demo.css';
+
+interface Props extends Omit<FrameProps, 'palette' | 'screens'> {
+  project: Project;
+  locale: Locale;
+  interactive?: boolean;
+  previews?: Project[];
+}
+const { project, locale, interactive = false, previews = [project], ...options } = Astro.props;
+const { frame, palette } = project.data;
+const Frame = { phone: PhoneFrame, browser: BrowserFrame, game: GameFrame }[frame];
+const slides = await Promise.all(previews.map(async item => ({
+  Demo: (await loadProjectDemo(item))?.default,
+  screens: projectScreens(item, locale).slice(0, 1),
+})));
+const [{ Demo, screens }] = slides;
+---
+{Astro.slots.has('default') ? (
+  <Frame {palette} {screens} {...options}><slot /></Frame>
+) : interactive && Demo ? (
+  <Frame {palette} statusBar>
+    <Demo {locale} />
+    <div class="demo-scroll-hint" aria-hidden="true"><Icon name="chevron-down" /></div>
+  </Frame>
+) : previews.length > 1 || Demo ? (
+  <Frame {palette} statusBar={slides.every(slide => slide.Demo)}>
+    <div class="preview-screen" inert aria-hidden="true" data-demo-static>
+      {slides.map(({ Demo: Preview, screens: fallback }, index) => (
+        <div class:list={['preview-slide', { current: index === 0 }]} data-preview-slide>
+          {Preview ? <Preview {locale} staticPreview /> : <FrameScreens screens={fallback} {...options} decorative />}
+        </div>
+      ))}
+    </div>
+  </Frame>
+) : (
+  <Frame {palette} {screens} {...options} />
+)}
+<style>
+  .preview-screen { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; container-type: inline-size; }
+  .preview-slide { position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity 430ms ease-out; }
+  .preview-slide.current { opacity: 1; z-index: 1; }
+  .preview-slide :global(.demo) { width: 300px; min-height: 100%; overflow: hidden; zoom: calc(100cqw / 300px); }
+</style>

@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import ProjectFrame from './ProjectFrame.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import { hasProjectDemo, projectPath, projectColors, type Project } from '../projects';
+import { messages, type Locale } from '../i18n';
+interface Props { project: Project; locale: Locale; inlinePreview?: boolean }
+const { project, locale, inlinePreview = false } = Astro.props;
+const { data, id } = project;
+const t = messages[locale];
+const hasVisual = hasProjectDemo(project) || data.screens?.length;
+---
+<article class="project reveal" class:list={{ 'inline-preview': inlinePreview }} data-card={id} id={`${id}-project`}
+  style={projectColors(data.palette)}>
+  <div class="app-identity">
+    <Image class="app-icon" src={data.icon} width={128} format="webp" alt="" />
+    <div>
+      <h3><a class="card-link" href={projectPath(project, locale)} data-project-link={data.palette.primary}>
+        {data.name}<span class="sr-only"> · {t.viewProject}</span>
+      </a></h3>
+      {data.tagline && <p>{data.tagline[locale]}</p>}
+    </div>
+  </div>
+  <p class="description">{data.summary[locale]}</p>
+  <p class="highlight">{data.highlight[locale]}</p>
+  {hasVisual && (
+    <figure class="mobile-stage dot-stage" aria-hidden="true">
+      <div class="mobile-device" data-image-mask><ProjectFrame {project} {locale} decorative /></div>
+    </figure>
+  )}
+  <span class="card-cta" aria-hidden="true">{t.viewProject} →</span>
+  <ProjectLinks {project} {locale} />
+</article>
+<style>
+  .project {
+    --card-radius: 24px; --card-border: 1px; --card-inset: clamp(1.1rem, 3.2vw, 2.6rem);
+    min-width: 0; min-height: 425px; display: grid; align-content: center; position: relative; isolation: isolate;
+    background: var(--white); border: var(--card-border) solid var(--line); border-radius: var(--card-radius);
+    padding: var(--card-inset);
+  }
+  .project { transition: transform 300ms var(--ease); }
+  .project.reveal-ready { transition: transform 300ms var(--ease), opacity 580ms var(--ease), translate 580ms var(--ease); }
+  .project::before { content: ""; position: absolute; inset: -1px; z-index: -1; pointer-events: none; border: 1px solid var(--primary); border-radius: inherit; background: var(--tone); opacity: 0; transition: opacity 320ms; }
+  .project:hover { transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+  .project:hover::before, .project:focus-within::before { opacity: 1; }
+  .app-identity { display: flex; align-items: center; gap: .9rem; }
+  .app-identity p, .description { color: var(--muted); }
+  .project p { position: relative; z-index: 1; }
+  .app-identity p { margin-top: .2rem; }
+  .app-icon { width: 55px; height: 55px; flex: none; border-radius: 14px; }
+  .card-link { text-decoration: none; }
+  .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .card-link:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 4px; }
+  .description { margin-block: 1rem .7rem; }
+  .highlight { border-left: 2px solid var(--primary); color: var(--on-tone); font-weight: 650; padding-left: .75rem; }
+  .card-cta { margin-top: 1.05rem; color: var(--primary); font-size: .9rem; font-weight: 720; }
+  .project:hover .card-cta { text-decoration: underline; text-underline-offset: .23em; }
+  .mobile-device { display: grid; width: 100%; place-items: center; }
+  .mobile-stage { display: none; border-radius: max(0px, calc(var(--card-radius) - var(--card-inset) - var(--card-border))); --phone-width: 175px; --bezel: 5px; --phone-radius: 21px; }
+  .inline-preview .mobile-stage { display: grid; place-items: center; margin-top: 1rem; padding: 1rem; background: var(--tone); }
+  @media (max-width: 740px) {
+    .project { min-height: 0; }
+    .mobile-stage { display: grid; place-items: center; margin-top: 1rem; padding: 1rem; background: var(--tone); }
+  }
+  @media (prefers-reduced-motion: reduce) { .project:hover { transform: none; } }
+</style>
+<script>
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!(event.target instanceof Element)) return;
+    const paragraph = event.target.closest('[data-card] p');
+    if (!paragraph || !window.getSelection()?.isCollapsed) return;
+    paragraph.closest('[data-card]')?.querySelector<HTMLAnchorElement>('.card-link')?.click();
+  });
+</script>

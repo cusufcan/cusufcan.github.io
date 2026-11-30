@@ -1,0 +1,96 @@
+---
+import { getImage, Image } from 'astro:assets';
+import SiteLayout from './SiteLayout.astro';
+import ProjectFrame from '../components/ProjectFrame.astro';
+import ProjectLinks from '../components/ProjectLinks.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import Contact from '../components/Contact.astro';
+import { localizedPath, messages, type Locale } from '../i18n';
+import { getProjects, hasProjectDemo, projectPath, projectScreens, type Project } from '../projects';
+
+interface Props { locale: Locale; project: Project }
+const { locale, project } = Astro.props;
+const { id, data } = project;
+const t = messages[locale];
+const hasDemo = hasProjectDemo(project);
+const others = (await getProjects()).filter(item => item.id !== id).slice(0, 2);
+const image = await getImage({ src: data.icon, width: Math.min(data.icon.width, 512), format: 'webp' });
+---
+<SiteLayout {locale} {project} path={projectPath(project, 'en')} title={`${data.name} · ${t.name}`}
+  description={data.summary[locale]} image={image.src} imageAlt={data.name}>
+  <div class="detail wrap">
+    <a class="button back" href={`${localizedPath(locale)}#projects`}>{t.back}</a>
+    <section class="detail-hero" aria-labelledby="project-title">
+      <Image class="app-icon" src={data.icon} width={128} format="webp" alt="" />
+      <h1 id="project-title" tabindex="-1">{data.name}</h1>
+      {data.tagline && <p class="eyebrow">{data.tagline[locale]}</p>}
+      <p class="description">{data.detailSummary?.[locale] ?? data.summary[locale]}</p>
+      <ProjectLinks {project} {locale} buttons />
+      <p class="project-meta mono">{[data.version && `v${data.version}`, ...data.tech].filter(Boolean).join(' · ')}</p>
+    </section>
+    {hasDemo ? (
+      <section id="demo" class="demo-layout" aria-labelledby="demo-title">
+        <div class="demo-guide">
+          <h2 id="demo-title" tabindex="-1">{t.demoTitle}</h2>
+          {data.demoTips && <ol>{data.demoTips.map(tip => <li>{tip[locale]}</li>)}</ol>}
+        </div>
+        <div class="stage dot-stage"><ProjectFrame {project} {locale} interactive /></div>
+      </section>
+    ) : projectScreens(project, locale).length > 0 && (
+      <div class="stage dot-stage"><ProjectFrame {project} {locale} eager /></div>
+    )}
+    <section class="detail-section" aria-labelledby="features-title">
+      <h2 id="features-title">{t.highlights}</h2>
+      <div class="features">
+        {data.features.map(feature => (
+          <article><h3>{feature.title[locale]}</h3><p>{feature.text[locale]}</p></article>
+        ))}
+      </div>
+    </section>
+    {data.privacy && (
+      <section class="detail-section privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">{t.privacyTitle}</h2>
+        {data.privacySummary && <p>{data.privacySummary[locale]}</p>}
+        <ExternalLink {locale} class="text-link" href={data.privacy}>{t.privacyPolicy}</ExternalLink>
+      </section>
+    )}
+    {others.length > 0 && (
+      <section class="detail-section" aria-labelledby="other-title">
+        <h2 id="other-title">{t.otherProjects}</h2>
+        <ul class="related">
+          {others.map(item => (
+            <li><a class="button" href={projectPath(item, locale)} data-project-link={item.data.palette.primary}>
+              <Image src={item.data.icon} width={64} format="webp" alt="" />{item.data.name}
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+  <Contact {locale} />
+</SiteLayout>
+<style>
+  .detail { padding-top: clamp(1.1rem, 3vw, 2.1rem); }
+  .back { margin-bottom: 1.25rem; }
+  .detail-hero { padding: clamp(1.2rem, 4vw, 3rem); border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
+  .detail-hero h1 { font-size: clamp(2.55rem, 6vw, 5.2rem); margin-block: .55rem; text-wrap: initial; }
+  .app-icon { width: 64px; height: 64px; border-radius: 16px; }
+  .description { max-width: 58ch; color: var(--muted); margin-block: .8rem 1.2rem; }
+  .project-meta { margin-top: .9rem; color: var(--muted); font-size: .82rem; }
+  .demo-layout { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); align-items: center; gap: clamp(1.4rem, 5vw, 4.5rem); margin-top: clamp(2rem, 5vw, 4rem); }
+  .demo-guide ol { display: grid; gap: .6rem; margin: 1rem 0 0; padding-left: 1.35rem; color: var(--muted); }
+  .demo-guide li::marker { color: var(--primary); font-weight: 750; }
+  .stage { display: grid; place-items: center; --phone-width: min(100%, 330px); padding: clamp(.55rem, 3vw, 1.75rem); }
+  .detail-section { margin-top: clamp(2.75rem, 6vw, 5.5rem); }
+  .detail h2 { font-size: clamp(1.95rem, 4.5vw, 3.35rem); }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: .8rem; margin-top: 1rem; }
+  .features article { border-radius: 18px; background: var(--tone); color: var(--on-tone); padding: 1.15rem; }
+  .features h3 { font-size: 1.18rem; letter-spacing: -.025em; margin-bottom: .4rem; text-wrap: initial; }
+  .privacy p { margin-top: .55rem; color: var(--muted); }
+  .related { display: flex; flex-wrap: wrap; gap: .55rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+  .related img { width: 29px; height: 29px; border-radius: 7px; }
+  @media (max-width: 740px) { .demo-layout { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  import '../scripts/demos/interactive';
+</script>

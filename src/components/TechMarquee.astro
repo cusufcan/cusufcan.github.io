@@ -1,0 +1,44 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import { messages, type Locale } from '../i18n';
+import { techs } from '../profile';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const rows = ([1, 2] as const).map(row => techs.filter(tech => tech.marquee === row).map(tech => [tech.label?.[locale] ?? tech.name, tech.logo] as const));
+---
+<div class="marquee" role="region" aria-label={messages[locale].technologies}>
+  {rows.map(row => (
+    <div class="marquee-row"><div class="marquee-track">
+      {[false, true].map(duplicate => (
+        <div class="marquee-set" aria-hidden={duplicate ? 'true' : undefined}>
+          {[0, 1, 2, 3].map(copy => (
+            <div class:list={{ 'marquee-extra': copy > 0 }} aria-hidden={copy > 0 ? 'true' : undefined}>
+              {row.map(([tech, logo]) => <span>{logo && <BrandIcon name={logo} />}{tech}</span>)}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div></div>
+  ))}
+</div>
+<style>
+  .marquee { overflow: hidden; border-block: 1px solid var(--line); background: #edf2f9; padding-block: 8px; }
+  .marquee-row { overflow: hidden; }
+  .marquee-row + .marquee-row { border-top: 1px solid var(--line); }
+  .marquee-track, .marquee-set, .marquee-set > div { display: flex; width: max-content; }
+  .marquee-track { animation: marquee 68s linear infinite; }
+  .marquee-row:nth-child(2) .marquee-track { animation-direction: reverse; animation-duration: 79s; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-set { align-items: center; padding-block: 7px; font: 600 .86rem/1.7 var(--mono); color: var(--blue); }
+  .marquee-set span { display: flex; align-items: center; gap: .45rem; padding-right: 1rem; white-space: nowrap; }
+  .marquee-set span::after { content: ""; width: 5px; height: 5px; margin-left: .55rem; border-radius: 50%; background: #849ab9; }
+  .marquee-set :global(svg) { width: 14px; height: 14px; flex: none; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  :global(body[data-paused]) .marquee-track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-row { overflow: visible; }
+    .marquee-track, .marquee-set, .marquee-set > div { width: auto; flex-wrap: wrap; }
+    .marquee-set { padding-inline: 18px; }
+    .marquee-set[aria-hidden="true"], .marquee-set > .marquee-extra { display: none; }
+  }
+</style>

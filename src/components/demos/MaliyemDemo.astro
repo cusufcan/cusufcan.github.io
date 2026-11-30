@@ -1,0 +1,66 @@
+---
+import type { Locale } from '../../i18n';
+import { demoLabels } from './labels';
+import DemoFooter from './DemoFooter.astro';
+import { budgets, income, initialExpenses, moneyFormatter, spentPercent } from '../../scripts/demos/money';
+
+interface Props { locale: Locale; staticPreview?: boolean }
+const { locale, staticPreview = false } = Astro.props;
+const demoId = (value: string) => staticPreview ? undefined : value;
+const t = demoLabels[locale].money;
+const format = moneyFormatter(locale);
+const month = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(new Date('2026-11-23'));
+---
+<maliyem-demo class="demo money" lang={locale} tabindex={staticPreview ? undefined : 0} role="region" aria-labelledby={demoId('maliyem-demo-title')} data-spent={t.spent} data-error={t.error}>
+  <h3 id={demoId('maliyem-demo-title')}>{t.summary}</h3>
+  <div class="demo-tonal" aria-live="polite" aria-atomic="true">
+    <p class="demo-label">{t.net.replace('{month}', month)}</p>
+    <p class="net" data-net>{format(income - initialExpenses, true)}</p>
+    <p data-ratio>{t.spent.replace('{percent}', String(spentPercent(initialExpenses, income)))}</p>
+  </div>
+  <div class="totals">
+    <div class="demo-positive"><p class="demo-label">{t.income}</p><strong>{format(income)}</strong></div>
+    <div class="demo-panel"><p class="demo-label">{t.expense}</p><strong data-expense aria-live="polite">{format(initialExpenses)}</strong></div>
+  </div>
+  <div class="demo-panel budgets">
+    <p class="demo-label">{t.budgets}</p>
+    {budgets.map(({ spent, limit }, index) => (
+      <div data-budget>
+        <p id={demoId(`demo-budget-${index}`)}>{t.categories[index]}</p>
+        <div class="budget-track" role="progressbar" aria-labelledby={demoId(`demo-budget-${index}`)}
+          aria-valuenow={spentPercent(spent, limit)} aria-valuetext={`${spentPercent(spent, limit)}%`}
+          style={{ '--fill': spent / limit }}></div>
+        <p class="budget-values" data-budget-amount aria-live="polite">{format(spent)} / {format(limit)}</p>
+      </div>
+    ))}
+  </div>
+  <button class="demo-action add" type="button" data-add aria-expanded="false" aria-controls={demoId('demo-expense')}>{t.add}</button>
+  <form class="demo-panel" id={demoId('demo-expense')} hidden>
+    <label for={demoId('demo-category')}>{t.category}</label>
+    <select id={demoId('demo-category')}>
+      {t.categories.map(name => <option>{name}</option>)}
+    </select>
+    <label for={demoId('demo-amount')}>{t.amount}</label>
+    <input id={demoId('demo-amount')} inputmode="decimal" required />
+    <div class="form-actions">
+      <button class="demo-action" type="submit">{t.save}</button>
+      <button class="demo-reset" type="button" data-cancel>{t.cancel}</button>
+    </div>
+  </form>
+  {!staticPreview && <DemoFooter {locale} />}
+</maliyem-demo>
+<style>
+  .money { --demo-primary: #6a3de8; --demo-tonal: #e6dbff; --demo-on-tonal: #23005c; --demo-panel: #efe9fb; }
+  .net { font-size: clamp(1.7rem, 13cqw, 2.4rem); font-weight: 790; letter-spacing: -.065em; }
+  .totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+  .totals > div { min-width: 0; padding-inline: .55rem; }
+  .totals strong { display: block; overflow-wrap: anywhere; font-size: .82rem; }
+  .budgets { display: grid; gap: .4rem; }
+  .budgets [data-budget] { border-top: 1px solid var(--demo-line); padding-top: .35rem; }
+  .budget-values { font-size: .77rem; color: var(--demo-muted); }
+  .budget-track { height: 4px; background: var(--demo-line); border-radius: 999px; margin-block: .25rem; }
+  .budget-track::before { content: ""; display: block; height: 100%; background: #78502f; border-radius: inherit; transform: scaleX(var(--fill)); transform-origin: left; transition: transform 200ms ease-out; }
+  .add { align-self: end; }
+  form { display: grid; gap: .3rem; }
+  .form-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .2rem; }
+</style>

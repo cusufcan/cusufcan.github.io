@@ -1,0 +1,34 @@
+name: "Maliyem"
+order: 1
+featured: true
+type: "android"
+frame: "phone"
+demo: "MaliyemDemo"
+palette:
+  primary: "#943851"
+  surface: "#FCEBF0"
+  onSurface: "#461C2C"
+icon: "../../assets/projects/maliyem/maliyem-icon.png"
+tagline: {"en": "Personal budget and expense tracking", "tr": "Kişisel bütçe ve harcama takibi"}
+summary: {"en": "Track your income, expenses and savings goals in one place.", "tr": "Gelirini, giderini ve birikim hedeflerini tek yerden takip et."}
+highlight: {"en": "No internet permission: your data never leaves the phone", "tr": "İnternet izni yok: veriler yalnız telefonda kalır"}
+privacySummary: {"en": "The app stores financial records on your device and writes backups to files you choose.", "tr": "Mali kayıtların cihazında saklanır, yedekler seçtiğin dosyalara yazılır."}
+privacy: "/maliyem/privacy.html"
+features:
+  - title: {"en": "Monthly budgets", "tr": "Aylık bütçeler"}
+    text: {"en": "Set spending limits for individual categories or for the whole month.", "tr": "Kategori başına ya da ayın tamamı için harcama sınırı belirleyebilirsin."}
+  - title: {"en": "Recurring transactions", "tr": "Tekrarlayan işlemler"}
+    text: {"en": "Set income and expenses to repeat weekly, monthly or yearly.", "tr": "Gelir ve giderlerin haftalık, aylık veya yıllık tekrarlanmasını ayarlayabilirsin."}
+  - title: {"en": "Savings goals", "tr": "Birikim hedefleri"}
+    text: {"en": "Set a target amount and record contributions as you save.", "tr": "Bir hedef tutar belirleyip biriktirdikçe eklediğin parayı kaydedebilirsin."}
+  - title: {"en": "Receipt scanning", "tr": "Fiş tarama"}
+    text: {"en": "Scan a receipt to fill in transaction details from the text on it.", "tr": "Fişi tarayarak üzerindeki bilgilerle işlem alanlarını doldurabilirsin."}
+demoTips:
+  - {"en": "Open Add expense and choose a category.", "tr": "Harcama ekle’ye dokun ve bir kategori seç."}
+  - {"en": "Save an amount and check the balance, budget and share of income spent.", "tr": "Bir tutar kaydet. Kalan paraya, kategori bütçesine ve gelirin harcanan payına bak."}
+  - {"en": "Reset to restore the starting amounts.", "tr": "Başlangıçtaki tutarlara dönmek için sıfırla."}
+tech: ["Compose", "MVVM", "Room", "Hilt", "Flow", "WorkManager", "Glance", "ML Kit"]
+version: "1.2.0"
+links:
+  play: "https://play.google.com/store/apps/details?id=com%2Emercan%2Emaliyem"
+  github: "https://github.com/cusufcan/maliyem-android"

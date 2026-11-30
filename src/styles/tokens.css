@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f8fc; --white: #fff; --ink: #152238; --muted: #465871;
+  --line: #cfd9e7; --neutral: #edf2f9; --stage: #e9eff8; --dot: #bbcadd;
+  --blue: #244e8a; --accent: var(--blue); --focus: var(--blue);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+body[data-page="project"] {
+  --paper: var(--tone); --ink: var(--on-tone); --blue: var(--primary);
+  --muted: color-mix(in srgb, var(--on-tone) 77%, var(--tone));
+  --white: color-mix(in srgb, var(--tone) 30%, white);
+  --neutral: color-mix(in srgb, var(--tone) 91%, var(--primary));
+  --stage: var(--neutral);
+  --dot: color-mix(in srgb, var(--tone) 67%, var(--primary));
+  --line: color-mix(in srgb, var(--tone) 75%, var(--primary));
+}
+body[data-theme="maliyem"] {
+  --muted: #68384a; --white: #fff8fa; --neutral: #f8dde6; --stage: #f6dce5;
+  --dot: #ddb2c2; --line: #dfbcc9;
+}
+body[data-page="project"] { --focus: var(--primary); }
+body { --accent: var(--active-project, var(--blue)); }

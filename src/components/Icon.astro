@@ -1,0 +1,5 @@
+---
+interface Props { name: 'download' | 'github' | 'linkedin' | 'mail' | 'pin' | 'copy' | 'pause' | 'play' | 'check' | 'grid' | 'graduation' | 'briefcase' | 'shield' | 'chevron-down' }
+const { name } = Astro.props;
+---
+<svg class="icon" width="1em" height="1em" aria-hidden="true" focusable="false"><use href={`#${name}`} /></svg>

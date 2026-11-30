@@ -1,0 +1,12 @@
+---
+import { messages, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<footer class="footer wrap">
+  <span>© 2026 {messages[locale].name}</span>
+</footer>
+<style>
+  .footer { text-align: center; margin-top: 2.4rem; border-top: 1px solid var(--line); padding-block: .6rem; color: var(--muted); font-size: .85rem; }
+</style>

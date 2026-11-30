@@ -1,0 +1,23 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import Hero from '../components/Hero.astro';
+import TechMarquee from '../components/TechMarquee.astro';
+import About from '../components/About.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import Contact from '../components/Contact.astro';
+import { getProjects } from '../projects';
+import { messages, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+const projects = await getProjects();
+const appCount = projects.filter(({ data }) => data.type === 'android' && data.links.play).length;
+---
+<SiteLayout {locale} featured={projects.filter(({ data }) => data.featured)} path="/" title={t.homeTitle} description={t.homeDescription}>
+  <Hero {locale} {projects} {appCount} />
+  <TechMarquee {locale} />
+  <About {locale} />
+  <ProjectsSection {locale} {projects} />
+  <Contact {locale} />
+</SiteLayout>

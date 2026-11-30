@@ -1,0 +1,49 @@
+---
+import type { Locale } from '../../i18n';
+import { demoLabels } from './labels';
+import DemoFooter from './DemoFooter.astro';
+import { sampleWeights, weightChart } from '../../scripts/demos/weight';
+
+interface Props { locale: Locale; staticPreview?: boolean }
+const { locale, staticPreview = false } = Astro.props;
+const demoId = (value: string) => staticPreview ? undefined : value;
+const t = demoLabels[locale].kilo;
+const number = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const initial = weightChart(sampleWeights);
+---
+<kilo-demo class="demo" lang={locale} tabindex={staticPreview ? undefined : 0} role="region" aria-labelledby={demoId('kilo-demo-title')} data-error={t.error}
+  data-latest={t.latest} data-today-weight={t.todayWeight}>
+  <h3 id={demoId('kilo-demo-title')}>{t.today}</h3>
+  <div class="demo-tonal" aria-live="polite" aria-atomic="true">
+    <p class="demo-label">{t.trend}</p>
+    <p class="trend-value"><strong data-trend>{number.format(initial.trend)}</strong> kg</p>
+    <p class="demo-label"><span data-latest-label>{t.latest}</span> · <strong data-latest>{number.format(initial.latest.kg)} kg</strong></p>
+  </div>
+  <figure class="demo-panel">
+    <figcaption class="demo-label">{t.chart}</figcaption>
+    <svg viewBox="0 0 260 72" aria-hidden="true">
+      <path d="M0 6H260 M0 36H260 M0 66H260" />
+      <polyline points={initial.line} />
+      {initial.points.map(point => <circle cx={point.x} cy={point.y} r="2.5" />)}
+      <circle r="3.4" visibility="hidden" />
+    </svg>
+  </figure>
+  <form class="demo-panel">
+    <p class="demo-label">{t.log}</p>
+    <label for={demoId('demo-weight')}>{t.weight}</label>
+    <input id={demoId('demo-weight')} inputmode="decimal" value={number.format(initial.latest.kg)} required />
+    <button class="demo-action" type="submit">{t.add}</button>
+  </form>
+  {!staticPreview && <DemoFooter {locale} />}
+</kilo-demo>
+<style>
+  .trend-value { font-weight: 740; }
+  .trend-value strong { font-size: clamp(2.65rem, 18cqw, 3.4rem); letter-spacing: -.065em; }
+  figure svg { width: 100%; margin-top: .5rem; }
+  path, polyline { fill: none; stroke-width: 1; stroke: var(--demo-line); }
+  polyline { stroke-width: 2; stroke: var(--demo-primary); }
+  circle { fill: #644789; }
+  circle:last-child { fill: var(--demo-primary); }
+  form { display: grid; gap: .35rem; }
+  form button { justify-self: start; margin-top: .2rem; }
+</style>

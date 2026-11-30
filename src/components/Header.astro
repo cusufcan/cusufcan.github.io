@@ -1,0 +1,81 @@
+---
+import { localizedPath, messages, type Locale } from '../i18n';
+import type { Project } from '../projects';
+interface Props {
+  locale: Locale;
+  isHome: boolean;
+  paths: Record<Locale, string>;
+  active?: 'home' | 'projects';
+  featured?: Project[];
+}
+const { locale, isHome, paths, active, featured = [] } = Astro.props;
+const t = messages[locale];
+const home = localizedPath(locale);
+const sections = ['home', 'about', 'projects', 'contact'] as const;
+---
+<a class="skip button" href="#main" data-astro-reload>{t.skip}</a>
+<header class="top">
+  <div class="progress" aria-hidden="true">
+    {featured.map(({ id, data }) => <span class="accent-layer" data-accent-for={id} style={{ '--project-accent': data.palette.primary }}></span>)}
+  </div>
+  <div class="top-bar wrap">
+    <a class="brand" href={home}><span class="brand-mark" aria-hidden="true">{t.monogram}</span>{t.name}</a>
+    <nav class="nav" aria-label={t.navigation}>
+      {sections.map(id => (
+        <a href={isHome ? `#${id}` : id === 'home' ? home : `${home}#${id}`}
+          data-section={id} data-astro-reload={isHome ? '' : undefined}
+          aria-current={active === id ? isHome ? 'location' : 'page' : undefined}>{t[id]}</a>
+      ))}
+      <span class="nav-line" aria-hidden="true">
+        {featured.map(({ id, data }) => <span class="accent-layer" data-accent-for={id} style={{ '--project-accent': data.palette.primary }}></span>)}
+      </span>
+    </nav>
+    <div class="language" role="group" aria-label={t.language}>
+      <a href={paths.en} hreflang="en" lang="en" data-language="en" data-astro-reload
+        aria-label="English" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+      <span aria-hidden="true">·</span>
+      <a href={paths.tr} hreflang="tr" lang="tr" data-language="tr" data-astro-reload
+        aria-label="Türkçe" aria-current={locale === 'tr' ? 'page' : undefined}>TR</a>
+    </div>
+  </div>
+</header>
+<style>
+  .skip { position: fixed !important; z-index: 20; top: 8px; left: 8px; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .top {
+    position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line);
+    padding-block: 10px;
+  }
+  .top.compact { padding-block: 2px; }
+  .progress {
+    position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--blue);
+    transform-origin: left; transform: scaleX(var(--reading, 0));
+  }
+  .accent-layer { position: absolute; inset: 0; background: var(--project-accent); }
+  .top-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; min-height: 54px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; justify-self: start; min-height: 44px; text-decoration: none; font-weight: 740; letter-spacing: -.04em; }
+  .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--neutral); color: var(--blue); font-size: .77rem; letter-spacing: -.035em; }
+  .nav, .language { display: flex; align-items: center; }
+  .nav { position: relative; gap: clamp(1rem, 3vw, 2.25rem); }
+  .nav a { display: grid; place-items: center; min-height: 44px; color: var(--muted); font-size: .9rem; font-weight: 650; text-decoration: none; }
+  .nav a:hover, .nav a[aria-current] { color: var(--accent); }
+  .nav-line {
+    position: absolute; pointer-events: none; left: 0; bottom: 1px; width: 1px; height: 2px; border-radius: 5px;
+    background: var(--blue); transform-origin: left;
+    transform: translateX(var(--nav-x, 0px)) scaleX(var(--nav-width, 0));
+    transition: transform 320ms var(--ease);
+  }
+  .language { justify-self: end; border: 1px solid var(--line); border-radius: 999px; padding: 2px; font: 650 .76rem/1 var(--mono); }
+  .language a { display: grid; place-items: center; text-decoration: none; border-radius: 999px; min-width: 38px; min-height: 36px; background: transparent; }
+  .language a[aria-current="page"] { color: #fff; background: var(--blue); }
+  .language a:not([aria-current="page"]):hover { background: var(--neutral); }
+  @media (max-width: 740px) {
+    .top { padding-block: 5px 0; }
+    .top.compact { padding-block: 0; }
+    .top-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 0 .65rem; }
+    .nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: .4rem; }
+    .nav a { min-height: 41px; }
+    .language { grid-column: 2; grid-row: 1; }
+  }
+  @media (max-width: 350px) { .brand { font-size: .87rem; } }
+</style>

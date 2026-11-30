@@ -1,0 +1,56 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import Icon from './Icon.astro';
+import { messages, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+interface TimelineEntry {
+  date?: string;
+  title: string;
+  organization?: string;
+  description: string;
+  icon?: 'graduation' | 'briefcase' | 'shield';
+  current?: boolean;
+}
+const entries: TimelineEntry[] = [
+  { date: t.educationDates, title: t.educationSchool, organization: t.educationTitle, description: t.graduation, icon: 'graduation' },
+  { date: t.sakaryaDates, title: t.sakaryaOrg, organization: t.sakaryaRole, description: t.sakaryaText, icon: 'briefcase' },
+  { date: t.airchipDates, title: t.airchipOrg, organization: t.airchipRole, description: t.airchipText, icon: 'briefcase' },
+  { date: t.armyDates, title: t.armyRole, organization: t.armyOrg, description: t.armyText, icon: 'shield' },
+  { title: t.now, description: t.nowText, current: true },
+];
+---
+<section class="journey" aria-labelledby="journey-title">
+  <h3 id="journey-title" class="reveal">{t.journey}</h3>
+  <ol class="timeline">
+    {entries.map(({ date, title, organization, description, icon, current }) => (
+      <li class="reveal" class:list={{ current }}>
+        <span class="timeline-badge" aria-hidden="true">
+          {icon ? <Icon name={icon} /> : <BrandIcon name="siGoogleplay" />}
+        </span>
+        {date && <p class="dates">{date}</p>}
+        <h4>{title}</h4>
+        {organization && <p>{organization}</p>}
+        {description && <p>{description}</p>}
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .journey h3 { font-size: 1.55rem; margin-bottom: 1.15rem; }
+  .timeline { position: relative; display: grid; gap: .9rem; list-style: none; margin: 0; padding: 0 0 0 36px; }
+  .timeline::before, .timeline::after { content: ""; position: absolute; top: 12px; bottom: calc(var(--timeline-last-height, 24px) - 12px); width: 2px; left: 11px; background: var(--line); }
+  .timeline::after { background: var(--blue); transform-origin: top; transform: scaleY(var(--timeline-fill, 0)); }
+  .timeline li { position: relative; padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
+  .timeline-badge {
+    position: absolute; top: 0; left: -36px; display: grid; place-items: center;
+    width: 24px; height: 24px; border-radius: 50%; background: var(--paper); border: 1px solid var(--blue); color: var(--blue);
+  }
+  .timeline-badge :global(svg) { width: 14px; height: 14px; }
+  .timeline li.current { border-bottom: 0; color: var(--blue); }
+  .timeline li.current .timeline-badge { background: var(--blue); color: var(--white); }
+  .timeline h4 { font-size: 1.02rem; line-height: 1.25; margin: .12rem 0; }
+  .timeline p:not(.dates) { color: var(--muted); font-size: .875rem; line-height: 1.45; }
+  @media (prefers-reduced-motion: reduce) { .timeline::after { transform: none; } }
+</style>

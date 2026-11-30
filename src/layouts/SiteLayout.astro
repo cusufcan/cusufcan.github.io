@@ -1,0 +1,116 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-ext-600.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icons from '../components/Icons.astro';
+import { localizedPath, messages, type Locale } from '../i18n';
+import { projectColors, type Project } from '../projects';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  project?: Project;
+  featured?: Project[];
+}
+const { locale, path, title, description, image = '/share.webp', imageAlt, project, featured } = Astro.props;
+const t = messages[locale];
+const en = path;
+const tr = localizedPath('tr', path === '/404.html' ? '/404/' : path);
+const canonical = new URL(locale === 'en' ? en : tr, Astro.site);
+const isHome = path === '/';
+const colors = project ? projectColors(project.data.palette) : undefined;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(en, Astro.site)} />
+    <link rel="alternate" hreflang="tr" href={new URL(tr, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(en, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image:alt" content={imageAlt ?? t.homeTitle} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {locale === 'en' && isHome && (
+      <script is:inline>
+        try {
+          if (localStorage.getItem('lang') === null && navigator.languages?.[0]?.toLowerCase().startsWith('tr')) {
+            location.replace('/tr/');
+          }
+        } catch {}
+      </script>
+    )}
+    <ClientRouter fallback="none" />
+  </head>
+  <body data-page={project ? 'project' : isHome ? 'home' : '404'} data-theme={project?.id} style={colors}>
+    <Icons />
+    <Header {locale} {isHome} {featured} paths={{ en, tr }} active={project ? 'projects' : isHome ? 'home' : undefined} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer {locale} />
+    <div class="project-curtain" data-project-curtain aria-hidden="true" transition:persist="project-curtain"></div>
+  </body>
+</html>
+
+<script>
+  import type { TransitionBeforeSwapEvent } from 'astro:transitions/client';
+  import { setupSectionNavigation } from '../scripts/section-navigation';
+  import { setupButtons } from '../scripts/buttons';
+  import { setupHero } from '../scripts/hero';
+  import { setupReveals } from '../scripts/reveals';
+  import { setupViewport } from '../scripts/viewport';
+  import { setupContact } from '../scripts/contact';
+  import { setupProjectCurtain } from '../scripts/project-curtain';
+  import { setupSectionEffects } from '../scripts/section-effects';
+
+  setupProjectCurtain();
+
+  let page: AbortController | undefined;
+  let activeBody: HTMLElement | undefined;
+
+  function setupPage(alignHash = true) {
+    if (activeBody === document.body && !page?.signal.aborted) return;
+    page?.abort();
+    activeBody = document.body;
+    page = new AbortController();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const signal = page.signal;
+    setupButtons(reduced, signal);
+    setupHero(reduced, signal);
+    setupReveals(reduced, signal);
+    setupSectionEffects(reduced, signal);
+    setupViewport(reduced, signal);
+    setupContact(reduced, signal);
+    setupSectionNavigation(reduced, signal, alignHash);
+  }
+
+  let alignAfterSwap = true;
+  document.addEventListener('astro:before-swap', event => {
+    page?.abort();
+    alignAfterSwap = (event as TransitionBeforeSwapEvent).navigationType !== 'traverse';
+  });
+  document.addEventListener('astro:after-swap', () => setupPage(alignAfterSwap));
+  document.addEventListener('astro:page-load', () => setupPage());
+  setupPage();
+
+  document.addEventListener('click', event => {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-language]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    try { localStorage.setItem('lang', link.dataset.language!); } catch {}
+  }, { capture: true });
+</script>

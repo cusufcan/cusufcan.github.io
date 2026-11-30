@@ -1,0 +1,19 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import ExternalLink from './ExternalLink.astro';
+import { messages, type Locale } from '../i18n';
+import type { Project } from '../projects';
+
+interface Props { project: Project; locale: Locale; buttons?: boolean }
+const { project, locale, buttons = false } = Astro.props;
+const { play, github, live } = project.data.links;
+---
+<div class="project-links">
+  {play && <ExternalLink {locale} href={play} class:list={{ button: buttons }}><BrandIcon name="siGoogleplay" />{messages[locale].onPlay}</ExternalLink>}
+  {github && <ExternalLink {locale} href={github} class:list={{ button: buttons }}><BrandIcon name="siGithub" />GitHub</ExternalLink>}
+  {live && <ExternalLink {locale} href={live} class:list={{ button: buttons }}>{messages[locale].live}</ExternalLink>}
+</div>
+<style>
+  .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .85rem; }
+  .project-links :global(a) { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: var(--primary); font-size: .875rem; font-weight: 690; }
+</style>

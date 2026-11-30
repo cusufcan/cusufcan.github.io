@@ -1,0 +1,32 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import Icon from './Icon.astro';
+import { messages, type Locale } from '../i18n';
+import { email, github, linkedin } from '../profile';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+<section class="contact section-space wrap reveal" id="contact" tabindex="-1" aria-labelledby="contact-title">
+  <canvas data-dot-grid aria-hidden="true"></canvas>
+  <h2 id="contact-title" tabindex="-1">{t.contactTitle}</h2>
+  <a class="email" href={`mailto:${email}`} data-copy-email data-copied={t.emailCopied} data-selected={t.emailSelected}
+    aria-label={`${t.copyEmail} · ${email}`}><span>{email}</span><Icon name="copy" /></a>
+  <div class="contact-links">
+    <ExternalLink {locale} class="button contact-link" href={linkedin}><Icon name="linkedin" />LinkedIn</ExternalLink>
+    <ExternalLink {locale} class="button contact-link" href={github}><Icon name="github" />GitHub</ExternalLink>
+  </div>
+  <div class="toast" role="status"></div>
+</section>
+<style>
+  .contact { position: relative; isolation: isolate; padding-block: clamp(1.25rem, 5vw, 3.8rem); }
+  .contact::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * min(16px, 4vw)); border-radius: 28px; background: var(--neutral); border: 1px solid var(--line); }
+  .contact canvas { position: absolute; z-index: -1; inset: 0 calc(-1 * min(16px, 4vw)); width: calc(100% + 2 * min(16px, 4vw)); height: 100%; border-radius: 28px; pointer-events: none; }
+  .contact h2 { margin-bottom: .75rem; }
+  .email { display: inline-flex; align-items: center; gap: .5rem; max-width: 100%; min-height: 44px; color: var(--blue); font-size: clamp(1.05rem, 4vw, 2.75rem); font-weight: 720; letter-spacing: -.04em; overflow-wrap: anywhere; }
+  .email :global(svg) { width: .72em; height: .72em; flex: none; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+  .toast { position: fixed; right: 18px; bottom: 18px; z-index: 15; background: var(--white); color: var(--blue); padding: .22rem .6rem; border: 1px solid var(--line); border-radius: 999px; font-size: .84rem; font-weight: 650; }
+  .toast:empty { display: none; }
+  :global(.copy-field) { position: fixed; top: 0; left: -100%; }
+</style>

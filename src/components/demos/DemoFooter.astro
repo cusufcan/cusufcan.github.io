@@ -1,0 +1,12 @@
+---
+import type { Locale } from '../../i18n';
+import { demoLabels } from './labels';
+import '../../styles/demo.css';
+
+const { locale } = Astro.props as { locale: Locale };
+const { note, reset } = demoLabels[locale];
+---
+<footer class="demo-footer">
+  <button class="demo-reset" type="button" data-reset>{reset}</button>
+  <p>{note}</p>
+</footer>

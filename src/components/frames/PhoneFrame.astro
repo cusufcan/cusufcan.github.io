@@ -1,0 +1,42 @@
+---
+import FrameScreens from './FrameScreens.astro';
+import type { FrameProps } from './types';
+interface Props extends FrameProps { statusBar?: boolean }
+const { palette, screens = [], decorative, eager, statusBar } = Astro.props;
+---
+  <div class="phone" style={{ '--frame-surface': palette.surface }}>
+    <div class="phone-display">
+      {statusBar && (
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <svg viewBox="0 0 32 12" fill="currentColor">
+            <path d="M1 10V8h2v2zm3 0V6h2v4zm3 0V4h2v6zm3 0V2h2v8z" />
+            <rect x="17" y="2" width="12" height="8" rx="2" fill="none" stroke="currentColor"/>
+            <rect x="19" y="4" width="8" height="4" rx=".5"/><path d="M30 4h1v4h-1z"/>
+          </svg>
+        </div>
+      )}
+      <slot><FrameScreens {screens} {decorative} {eager} /></slot>
+    </div>
+  </div>
+<style>
+  .phone {
+    --frame: var(--bezel, 7px); --lip: 3px; --frame-border: 2px;
+    --radius: var(--phone-radius, 27px); --shell-radius: calc(var(--radius) + var(--frame) + var(--frame-border));
+    position: relative; width: var(--phone-width, 212px); flex: none;
+    padding: var(--frame); border-radius: var(--shell-radius);
+    background: #171c26; border: var(--frame-border) solid #535d71;
+    box-shadow: inset 0 0 0 1px #080d17, 0 14px 24px #18284426;
+  }
+  .phone::before, .phone::after { position: absolute; content: ""; right: -4px; width: 3px; border-radius: 1px; background: #4c5569; }
+  .phone::before { top: 22%; height: 10%; }
+  .phone::after { top: 35%; height: 5%; }
+  .phone-display { position: relative; display: grid; overflow: hidden; container-type: inline-size; aspect-ratio: 9 / 20; border-radius: var(--radius); background: var(--frame-surface); isolation: isolate; }
+  .status-bar { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: .26em 1.7em; font: 680 clamp(8px, 1vw, 11px)/1.4 "Inter Variable", sans-serif; color: #1d1a21; pointer-events: none; }
+  .status-bar svg { width: 2.9em; height: 1.1em; }
+  .phone-display::after {
+    position: absolute; content: ""; z-index: 2; top: 1%; left: 50%; transform: translateX(-50%);
+    width: var(--lip); height: var(--lip); border-radius: 50%; background: #161b28;
+    box-shadow: 0 0 0 1px #161b2833; pointer-events: none;
+  }
+</style>

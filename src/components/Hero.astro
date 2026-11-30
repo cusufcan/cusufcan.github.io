@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import ExternalLink from './ExternalLink.astro';
+import Icon from './Icon.astro';
+import ProjectFrame from './ProjectFrame.astro';
+import { messages, type Locale } from '../i18n';
+import { email, github, linkedin, nameLines } from '../profile';
+import { projectColors, type Project } from '../projects';
+
+interface Props { locale: Locale; projects: Project[]; appCount: number }
+const { locale, projects, appCount } = Astro.props;
+const t = messages[locale];
+const previews = projects.filter(({ data }) => data.type === 'android' && data.frame === 'phone' && data.links.play).slice(0, 3);
+---
+<section class="hero" id="home" tabindex="-1" aria-labelledby="hero-title" data-pause={t.pause} data-resume={t.resume}>
+  <canvas data-dot-grid aria-hidden="true"></canvas>
+  <div class="hero-grid wrap">
+    <div class="hero-copy">
+      <p class="eyebrow intro-item"><Icon name="pin" />{t.location}</p>
+      <h1 id="hero-title" tabindex="-1" aria-label={t.name}>
+        {nameLines.map((line, index) => (
+          <span class="name-line" aria-hidden="true"><span style={{ '--delay': `${70 + index * 80}ms` }}>{line}</span></span>
+        ))}
+      </h1>
+      <div class="role intro-item" style="--delay:245ms">
+        <strong>{t.role}</strong>
+        <span class="word-window" aria-hidden="true">
+          {t.words.map((word, index) => <span class:list={{ 'word-current': index === 0 }}>{word}</span>)}
+        </span>
+      </div>
+      <p class="hero-summary intro-item" style="--delay:300ms">{t.heroSummary}{appCount > 0 && ` ${t.heroPublished(appCount)}`}</p>
+      <div class="actions intro-item" style="--delay:365ms">
+        <a class="button primary" href="#projects" data-section-link="projects" data-astro-reload>{t.viewProjects}</a>
+        <a class="button" href={`/cv/yusuf-can-mercan-cv-${locale}.pdf`} download><Icon name="download" />{t.downloadCV}</a>
+      </div>
+      <div class="socials intro-item" style="--delay:420ms">
+        <ExternalLink {locale} href={github}><Icon name="github" /><span class="sr-only">GitHub</span></ExternalLink>
+        <ExternalLink {locale} href={linkedin}><Icon name="linkedin" /><span class="sr-only">LinkedIn</span></ExternalLink>
+        <a href={`mailto:${email}`} aria-label={t.email}><Icon name="mail" /></a>
+      </div>
+    </div>
+    {previews.length > 0 && (
+      <figure class="hero-art dot-stage intro-item" style="--delay:200ms">
+        <div class="hero-figure">
+          <svg class="orbit" viewBox="0 0 520 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="260" cy="260" r="145"/><circle cx="260" cy="260" r="194" stroke-dasharray="3 5"/>
+              <path d="M260 45v430M45 260h430"/><path d="M76 152h14m-7-7v14m344 201h14m-7-7v14M112 391h14m-7-7v14"/>
+            </g>
+          </svg>
+          <ProjectFrame project={previews[0]} {locale} {previews} decorative eager />
+        </div>
+        <figcaption class="hero-controls">
+          <div class="app-picker" role="group" aria-label={t.appPreviews}>
+            {previews.map((project, index) => (
+              <button type="button" data-slide={index} aria-pressed={index === 0 ? 'true' : 'false'}
+                style={projectColors(project.data.palette)}>
+                <Image src={project.data.icon} width={40} format="webp" alt="" />
+                {project.data.shortName ?? project.data.name}
+              </button>
+            ))}
+          </div>
+          <button class="motion-toggle" type="button" aria-label={t.pause} title={t.pause}><Icon name="pause" /></button>
+        </figcaption>
+      </figure>
+    )}
+  </div>
+</section>
+<style>
+  .hero { position: relative; isolation: isolate; }
+  .hero canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  .hero::before {
+    position: absolute; content: ""; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle, var(--dot) .85px, transparent 1px) center / 22px 22px;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 3rem);
+    align-items: center; min-height: clamp(565px, 47vw, 700px); padding-block: 46px;
+  }
+  .hero-copy { position: relative; display: grid; align-content: center; align-self: stretch; }
+  .hero-copy .eyebrow { justify-self: start; }
+  .hero-copy h1 { font-size: clamp(4.65rem, 8.2vw, 7.7rem); line-height: .99; letter-spacing: -.085em; margin-block: .2em .22em; font-weight: 790; }
+  .name-line { display: block; overflow: hidden; padding: .05em .12em .12em 0; margin-bottom: -.10em; }
+  .name-line span { display: block; }
+  .name-line:last-child { color: var(--blue); }
+  .role { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55rem .75rem; margin-bottom: 1.05rem; }
+  .role strong { font-size: clamp(1.12rem, 2vw, 1.5rem); letter-spacing: -.035em; font-weight: 740; }
+  .word-window {
+    display: inline-grid; align-items: center; justify-items: start; min-height: 30px;
+    color: var(--blue); font: 650 .8rem/1.35 var(--mono);
+  }
+  .word-window :global(span) {
+    grid-area: 1 / 1; visibility: hidden; padding: .3rem .75rem; white-space: nowrap; text-align: center;
+    background: #e5edf8; border-radius: 999px;
+  }
+  .word-window :global(.word-current) { visibility: visible; }
+  .hero-summary { color: var(--muted); max-width: 47ch; font-size: clamp(1rem, 1.3vw, 1.125rem); }
+  .actions, .socials { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+  .actions { margin-top: 1.5rem; }
+  .socials { margin-top: 1.2rem; }
+  .socials a { width: 44px; min-height: 44px; }
+  .hero-art { display: grid; grid-template-rows: 1fr auto; min-width: 0; background: #ebf1fa; }
+  .hero-figure {
+    position: relative; display: grid; place-items: center; container-type: inline-size; min-height: clamp(410px, 39vw, 550px); padding: 24px 0;
+    perspective: 1000px;
+  }
+  .orbit { position: absolute; inset: 0; pointer-events: none; width: 100%; height: 100%; color: #acbdd6; }
+  .hero-figure :global(.phone) { z-index: 1; --phone-width: clamp(140px, 43cqw, 223px); translate: 0 var(--parallax, 0px); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 210ms var(--ease); }
+  .hero-controls {
+    position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: .25rem;
+    border-top: 1px solid var(--line); padding: 5px 12px; background: #f1f5fb;
+    border-radius: 0 0 calc(var(--stage-radius) - var(--stage-border)) calc(var(--stage-radius) - var(--stage-border));
+  }
+  .app-picker { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; gap: 3px; }
+  .app-picker button, .motion-toggle {
+    border: 0; background: transparent; min-height: 40px; min-width: 40px; border-radius: 999px;
+    font-size: .75rem; font-weight: 700;
+  }
+  .app-picker button { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; padding: .33rem .64rem; line-height: 1.15; }
+  .app-picker img { width: 20px; height: 20px; flex: none; border-radius: 6px; }
+  .app-picker button[aria-pressed="true"] { background: var(--tone); color: var(--on-tone); }
+  .app-picker button:hover, .motion-toggle:hover { background: #dce6f4; }
+  .motion-toggle { flex: none; display: grid; place-items: center; color: var(--blue); }
+  .motion-toggle :global(svg) { width: 17px; height: 17px; }
+  @media (max-width: 950px) {
+    .hero-copy h1 { font-size: clamp(3.8rem, 8.6vw, 5.9rem); }
+  }
+  @media (max-width: 740px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { min-height: 0; gap: 1.7rem; padding-block: 2.1rem 1.5rem; }
+    .hero-copy h1 { font-size: clamp(3.5rem, 14vw, 6rem); }
+    .hero-figure { min-height: 405px; }
+    .hero-figure :global(.phone) { --phone-width: clamp(126px, 40cqw, 190px); --bezel: 5px; --phone-radius: 22px; }
+    .hero-controls { padding-inline: 5px; }
+  }
+  @media (max-width: 420px) {
+    .app-picker button { padding-inline: .32rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+</style>

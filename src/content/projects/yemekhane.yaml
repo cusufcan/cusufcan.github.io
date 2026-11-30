@@ -1,0 +1,33 @@
+name: "TOGÜ Yemekhane"
+shortName: "Yemekhane"
+order: 3
+featured: true
+type: "android"
+frame: "phone"
+demo: "YemekhaneDemo"
+palette:
+  primary: "#393C87"
+  surface: "#ECEEFF"
+  onSurface: "#25264D"
+icon: "../../assets/projects/yemekhane/yemekhane-icon.png"
+tagline: {"en": "University cafeteria menu", "tr": "Üniversite yemekhane menüsü"}
+summary: {"en": "See what the Tokat Gaziosmanpaşa University cafeteria is serving today or later this week.", "tr": "Tokat Gaziosmanpaşa Üniversitesi yemekhanesinin bugünkü ve haftalık menüsüne bak."}
+highlight: {"en": "Search the archive to see when a dish was served.", "tr": "Bir yemeğin ne zaman çıktığını arşivden bul."}
+privacySummary: {"en": "The app downloads public menus and stores menu data and preferences on your device.", "tr": "Uygulama herkese açık menüleri indirir, menüleri ve tercihlerini cihazında saklar."}
+privacy: "/yemekhane/privacy.html"
+features:
+  - title: {"en": "Today and this week", "tr": "Bugün ve bu hafta"}
+    text: {"en": "See the whole week and open a single day for its dishes and calories.", "tr": "Haftalık menüden bir günü açıp yemekleri ve toplam kaloriyi görebilirsin."}
+  - title: {"en": "Searchable archive", "tr": "Menü arşivi"}
+    text: {"en": "Search for a dish by name to find the days it was served.", "tr": "Yemek adıyla arayıp hangi günlerde çıktığını bulabilirsin."}
+  - title: {"en": "Home screen widget", "tr": "Ana ekran widget’ı"}
+    text: {"en": "See today’s menu without opening the app.", "tr": "Uygulamayı açmadan günün menüsünü görebilirsin."}
+demoTips:
+  - {"en": "Pick a day from the week.", "tr": "Hafta şeridinden bir gün seç."}
+  - {"en": "Check the dishes, total calories and any vegetarian option.", "tr": "Yemeklere, toplam kaloriye ve varsa vejetaryen seçeneğe bak."}
+  - {"en": "Reset to return to today’s menu.", "tr": "Bugünün örnek menüsüne dönmek için sıfırla."}
+tech: ["Kotlin", "Jsoup", "GitHub Actions", "RemoteViews"]
+version: "4.0.1"
+links:
+  play: "https://play.google.com/store/apps/details?id=com%2Emercan%2Eapp"
+  github: "https://github.com/cusufcan/togu-yemekhane-android"

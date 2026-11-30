@@ -1,0 +1,20 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import { localizedPath, messages, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+<SiteLayout {locale} path="/404.html" title={`${t.notFound} · ${t.name}`} description={t.notFoundDescription}>
+  <section class="wrap section-space intro-item">
+    <p class="eyebrow">404</p>
+    <h1>{t.notFound}</h1>
+    <p>{t.notFoundDescription}</p>
+    <a href={localizedPath(locale)} class="button">{t.backHome}</a>
+  </section>
+</SiteLayout>
+<style>
+  h1 { font-size: clamp(2.7rem, 6vw, 5.6rem); margin-block: .55rem; }
+  p { color: var(--muted); }
+  .button { margin-top: 1.5rem; }
+</style>

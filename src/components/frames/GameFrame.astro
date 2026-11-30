@@ -1,0 +1,17 @@
+---
+import FrameScreens from './FrameScreens.astro';
+import type { FrameProps as Props } from './types';
+const { palette, screens = [], decorative, eager } = Astro.props;
+---
+<div class="game" style={{ '--trim': palette.primary, '--screen': palette.surface, '--trim-ink': palette.onSurface }}>
+  <div class="display">
+    <slot><FrameScreens {screens} {decorative} {eager} /></slot>
+  </div>
+</div>
+<style>
+  .game { --frame-radius: 20px; --frame-border: 8px; width: min(100%, 600px); border: var(--frame-border) solid var(--trim); border-radius: var(--frame-radius); overflow: hidden; background: var(--screen); color: var(--trim-ink); }
+  .display {
+    --radius: calc(var(--frame-radius) - var(--frame-border));
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius);
+  }
+</style>

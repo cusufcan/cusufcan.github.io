@@ -1,0 +1,8 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { messages, type Locale } from '../i18n';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'target' | 'rel'> { locale: Locale }
+const { locale, ...attrs } = Astro.props;
+---
+<a {...attrs} target="_blank" rel="noopener noreferrer"><slot /><span class="sr-only"> {messages[locale].newTab}</span></a>
