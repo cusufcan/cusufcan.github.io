@@ -39,8 +39,8 @@ const entries: TimelineEntry[] = [
 </section>
 <style>
   .journey h3 { font-size: 1.55rem; margin-bottom: 1.15rem; }
-  .timeline { position: relative; display: grid; gap: .9rem; list-style: none; margin: 0; padding: 0 0 0 36px; }
-  .timeline::before, .timeline::after { content: ""; position: absolute; top: 12px; bottom: calc(var(--timeline-last-height, 24px) - 12px); width: 2px; left: 11px; background: var(--line); }
+  .timeline { position: relative; display: grid; gap: .9rem; list-style: none; margin: 0; padding: 0 0 0 36px; isolation: isolate; }
+  .timeline::before, .timeline::after { content: ""; position: absolute; top: 12px; bottom: calc(var(--timeline-last-height, 24px) - 12px); width: 2px; left: 11px; z-index: -1; background: var(--line); }
   .timeline::after { background: var(--blue); transform-origin: top; transform: scaleY(var(--timeline-fill, 0)); }
   .timeline li { position: relative; padding-bottom: .65rem; border-bottom: 1px solid var(--line); }
   .timeline-badge {
