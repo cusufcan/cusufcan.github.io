@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yarım Debriyaj Gizlilik Politikası · Privacy Policy</title>
+  <link rel="icon" href="ikon.png">
+  <style>
+    :root { --bg: #fbf9ff; --fg: #1a1726; --muted: #5f5779; --accent: #5b2f91; --line: #e2dbef; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1a1726; --fg: #f6f2ff; --muted: #c5bcdb; --accent: #ffd35c; --line: #37314d; }
+    }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; overflow-wrap: break-word; }
+    main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { font-size: 1.8rem; line-height: 1.2; margin: 24px 0 4px; }
+    h2 { font-size: 1.15rem; margin: 28px 0 6px; }
+    .meta { color: var(--muted); margin: 0 0 24px; }
+    a { color: var(--accent); }
+    nav a { display: inline-block; padding: 10px 4px; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="#tr" lang="tr">Türkçe</a> · <a href="#en" lang="en">English</a> · <a href="./">Yarım Debriyaj</a></nav>
+
+  <section id="tr" lang="tr">
+    <h1>Yarım Debriyaj Gizlilik Politikası</h1>
+    <p class="meta">Son güncelleme: 31 Aralık 2026 · Android, 1.0.0 ve sonraki sürümler</p>
+
+    <p>Yarım Debriyaj (İngilizce adıyla Half Clutch), Yusuf Can Mercan'ın geliştirdiği bir oyundur. Verilerden sorumlu kişi odur. Bu sayfa hangi verinin neden toplandığını ve nasıl silineceğini anlatır.</p>
+
+    <h2>Kısaca</h2>
+    <ul>
+      <li>Oynamak için hesap açman gerekmez. Adın, e-postan, telefonun ve kesin konumun istenmez.</li>
+      <li>Sıralamaya katılmak isteğe bağlıdır. Katılırsan takma adın ve sonucun herkese görünür.</li>
+      <li>Oyun, kimliğini içermeyen günlük toplamlar gönderir. Ayarlardan kapatabilirsin.</li>
+      <li>Reklamları Google AdMob gösterir ve bunun için cihazından veri toplar.</li>
+    </ul>
+
+    <h2>Telefonunda kalanlar</h2>
+    <p>Paran, arabaların, rekorun, ayarların ve gizlediğin oyuncular oyunun kendi dosyasında, telefonunda durur. Oyunu kaldırınca silinir.</p>
+
+    <h2>Sıralama (isteğe bağlı)</h2>
+    <p>Listeye katılırsan ya da bir adı şikâyet edersen Google Firebase senin için rastgele bir kimlik numarası açar. Bu numara adına, e-postana ya da Google hesabına bağlı değildir. Katılınca şunlar kaydedilir:</p>
+    <ul>
+      <li>yazdığın takma ad,</li>
+      <li>rastgele kimlik numaran,</li>
+      <li>en uzun koşunun metresi, geçtiğin ışık sayısı ve süresi,</li>
+      <li>kaydın yazıldığı zaman,</li>
+      <li>adının aldığı şikâyet sayısı.</li>
+    </ul>
+    <p>Oyundaki listede takma ad, metre ve ışık görünür. Kaydın öbür bilgileri oyunda gösterilmez, ama liste herkese açık olduğu için teknik olarak okunabilir. Gerçek adını, telefonunu ya da adresini takma ad olarak yazma.</p>
+    <p>Bir adı şikâyet edersen iki rastgele kimlik numarası (seninki ve şikâyet ettiğin kaydınki) ile şikâyetin zamanı saklanır. Böylece aynı kişi aynı kaydı bir kez şikâyet edebilir. Üç şikâyet alan ad oyunda gizlenir; kurallara uymayan kayıtları silebiliriz.</p>
+    <p>Bu kayıtlar Google Cloud Firestore'da, Frankfurt'ta (Almanya) tutulur. Sıralama kaydın sen silene ya da biz kaldırana kadar durur.</p>
+    <p>Kimlik numarasını açan Firebase Authentication, kötüye kullanımı önlemek için IP adresini ve bağlanan yazılımın bilgisini de işler. Google'ın açıklamasına göre IP adresi birkaç hafta tutulur ve bu hizmet yalnız ABD'de çalışır.</p>
+
+    <h2>Kimliksiz istatistik</h2>
+    <p>Oyunu geliştirmek için her günün toplam sayıları tutulur: kaç kişi oynadı, kaç kişi oyuna kaçıncı gününde döndü, kaç koşu yapıldı, koşular kaçıncı ışıkta ve neden bitti, kaç ödüllü reklam izlendi.</p>
+    <p>Telefonun yalnız bu toplamları artırır. Kimlik numarası, takma ad ya da telefon bilgisi gönderilmez; sayılardan sana ulaşılamaz. Oyunu ilk ve son açtığın gün, hesabı telefonda yapabilmek için telefonunda durur ve gönderilmez. Toplamlar Firestore'da saklanır.</p>
+    <p><strong>Kapatmak için:</strong> ana ekranda ayarlar düğmesine, sonra <strong>İstatistik</strong> düğmesine bas. Gönderilmeyi bekleyen sayılar da silinir.</p>
+
+    <h2>Reklamlar</h2>
+    <p>Reklamları Google AdMob gösterir. Google'ın açıklamasına göre AdMob şunları reklam, ölçüm ve sahteciliği önleme için otomatik toplar ve paylaşır:</p>
+    <ul>
+      <li>IP adresi (yaklaşık konumun buradan tahmin edilebilir),</li>
+      <li>uygulamadaki etkileşimler: açılış, dokunma, video izleme,</li>
+      <li>tanılama bilgisi: çökme kayıtları, açılış süresi, takılma, enerji kullanımı,</li>
+      <li>cihaz ve hesap tanımlayıcıları: Android reklam kimliği, uygulama kümesi kimliği ve cihazda açık hesaplarla ilgili başka tanımlayıcılar.</li>
+    </ul>
+    <p>Bu veriler bize kişi kişi gelmez. Ayrıntı için <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">AdMob veri açıklaması</a> ve <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google'ın iş ortağı uygulamalarda veriyi nasıl kullandığı</a>.</p>
+    <p><strong>Avrupa'da onay:</strong> onay gereken ülkelerde reklam istenmeden önce Google'ın onay ekranı çıkar. Seçimini sonra değiştirmek için internete bağlıyken oyunu aç, ana ekranda ayarlara gir ve kalkan simgeli düğmeye bas. Bu düğme yalnız onay gereken ülkelerde ve reklamlar başladıktan sonra görünür; ilk üç koşu reklamsızdır.</p>
+    <p><strong>Reklam kimliği:</strong> Android ayarlarındaki reklam bölümünden kimliğini sıfırlayabilir ya da silebilirsin.</p>
+
+    <h2>İnternet bağlantısı</h2>
+    <p>Sıralamayı açınca, istatistik gönderilince ya da reklam yüklenince telefonun Google sunucularına bağlanır. Her internet bağlantısında olduğu gibi IP adresin karşı tarafa ulaşır. Biz IP adresini kaydetmeyiz. Bağlantılar şifrelidir. Oyun internetsiz de oynanır.</p>
+
+    <h2>Mağaza puanlaması</h2>
+    <p>Oyun ara sıra Google Play'in puanlama penceresini isteyebilir. Pencere Google'ındır; puan verip vermediğin oyuna bildirilmez.</p>
+
+    <h2>Verilerini silme</h2>
+    <p>Sıralama kaydını oyunun içinden silebilirsin: <strong>Sıralama</strong>, <strong>Kaydımı sil</strong>, <strong>Sil</strong>. Oyunu kaldırdıysan bize yaz. Adımlar, neyin silindiği ve neyin kaldığı <a href="delete.html#tr">silme sayfasında</a>.</p>
+
+    <h2>Hakların</h2>
+    <p>Sıralamaya katılırken verdiğin onayı kaydını silerek geri alabilirsin. Yaşadığın ülkenin yasasına göre verilerini görmeyi, düzeltmeyi, silmeyi isteme ve veri koruma kurumuna şikâyet hakkın olabilir. İsteğin için <a href="mailto:yarimdebriyaj@gmail.com">yarimdebriyaj@gmail.com</a> adresine yaz.</p>
+
+    <h2>Yaş</h2>
+    <p>Oyun 13 yaş ve üstü içindir. 13 yaşından küçük birinin sıralamaya katıldığını öğrenirsek kaydını sileriz.</p>
+
+    <h2>Değişiklikler</h2>
+    <p>Oyunun topladığı veri değişirse bu sayfa ve üstündeki tarih güncellenir.</p>
+
+    <h2>İletişim</h2>
+    <p>Yusuf Can Mercan · <a href="mailto:yarimdebriyaj@gmail.com">yarimdebriyaj@gmail.com</a></p>
+  </section>
+
+  <hr>
+
+  <section id="en" lang="en">
+    <h1>Yarım Debriyaj Privacy Policy</h1>
+    <p class="meta">Last updated: 31 December 2026 · Android, version 1.0.0 and later</p>
+
+    <p>Yarım Debriyaj (Half Clutch in English) is a game made by Yusuf Can Mercan, who is responsible for the data described here. This page explains what is collected, why, and how to delete it.</p>
+
+    <h2>Short version</h2>
+    <ul>
+      <li>You don't need an account to play. The game doesn't ask for your name, email, phone number or precise location.</li>
+      <li>Joining the leaderboard is optional. If you join, everyone can see your nickname and result.</li>
+      <li>The game sends daily totals that don't identify you. You can turn this off in settings.</li>
+      <li>Ads are shown by Google AdMob, which collects data from your device to do so.</li>
+    </ul>
+
+    <h2>What stays on your phone</h2>
+    <p>Your money, cars, best run, settings and blocked players are kept in the game's own file on your phone. Uninstalling the game removes them.</p>
+
+    <h2>Leaderboard (optional)</h2>
+    <p>If you join the leaderboard or report a name, Google Firebase creates a random ID for you. It is not linked to your name, email or Google account. When you join, we store:</p>
+    <ul>
+      <li>the nickname you type,</li>
+      <li>your random ID,</li>
+      <li>the distance, number of lights and duration of your longest run,</li>
+      <li>the time the entry was saved,</li>
+      <li>how many times your name was reported.</li>
+    </ul>
+    <p>The list in the game shows nickname, distance and lights. The rest of the entry isn't shown in the game, but because the list is public it can technically be read. Don't use your real name, phone number or address as your nickname.</p>
+    <p>If you report a name, we store two random IDs (yours and that of the entry you reported) and the time of the report. This is how one person can report the same entry only once. A name with three reports is hidden in the game, and we may remove entries that break the rules.</p>
+    <p>These records are kept in Google Cloud Firestore in Frankfurt, Germany. Your leaderboard entry stays until you delete it or we remove it.</p>
+    <p>Firebase Authentication, which creates the ID, also processes your IP address and information about the connecting software to prevent abuse. According to Google, IP addresses are kept for a few weeks and this service runs only in the United States.</p>
+
+    <h2>Statistics without identity</h2>
+    <p>To improve the game we keep totals for each day: how many people played, how many came back on which day, how many runs were played, at which light and why they ended, and how many rewarded ads were watched.</p>
+    <p>Your phone only adds to these totals. No ID, nickname or phone details are sent, and the numbers can't be traced back to you. The first and last day you opened the game are kept on your phone so it can do the counting itself; they are not sent. The totals are stored in Firestore.</p>
+    <p><strong>To turn this off:</strong> on the main screen, tap the settings button, then <strong>Statistics</strong>. Counts waiting to be sent are deleted too.</p>
+
+    <h2>Ads</h2>
+    <p>Ads are shown by Google AdMob. According to Google, AdMob automatically collects and shares the following for advertising, analytics and fraud prevention:</p>
+    <ul>
+      <li>IP address, which may be used to estimate your general location,</li>
+      <li>interactions in the app: launches, taps, video views,</li>
+      <li>diagnostics: crash logs, launch time, hangs, energy usage,</li>
+      <li>device and account identifiers: Android advertising ID, app set ID and other identifiers related to accounts signed in on the device.</li>
+    </ul>
+    <p>We don't receive this data person by person. For details, see the <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">AdMob data disclosure</a> and <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses data from partner apps</a>.</p>
+    <p><strong>Consent in Europe:</strong> in countries where consent is required, Google's consent screen appears before any ad is requested. To change your choice later, open the game while online, go to settings on the main screen and tap the button with the shield icon. The button only appears in countries where consent is required, and once ads have started; the first three runs have no ads.</p>
+    <p><strong>Advertising ID:</strong> you can reset or delete it in the ads section of your Android settings.</p>
+
+    <h2>Internet connection</h2>
+    <p>When you open the leaderboard, when statistics are sent or when an ad loads, your phone connects to Google's servers. As with any internet connection, your IP address reaches the other side. We don't record IP addresses. Connections are encrypted. The game also works offline.</p>
+
+    <h2>Store rating</h2>
+    <p>The game may occasionally ask Google Play to show its rating window. The window belongs to Google, and the game isn't told whether you left a rating.</p>
+
+    <h2>Deleting your data</h2>
+    <p>You can delete your leaderboard entry in the game: <strong>Leaderboard</strong>, <strong>Delete my entry</strong>, <strong>Delete</strong>. If you have uninstalled the game, write to us. The steps, what is deleted and what remains are on the <a href="delete.html#en">deletion page</a>.</p>
+
+    <h2>Your rights</h2>
+    <p>You can withdraw the consent you gave when joining the leaderboard by deleting your entry. Depending on the law where you live, you may have the right to ask to see, correct or delete your data, and to complain to your data protection authority. To make a request, write to <a href="mailto:yarimdebriyaj@gmail.com">yarimdebriyaj@gmail.com</a>.</p>
+
+    <h2>Age</h2>
+    <p>The game is for people aged 13 and over. If we learn that someone under 13 has joined the leaderboard, we delete their entry.</p>
+
+    <h2>Changes</h2>
+    <p>If the data the game collects changes, this page and the date at the top will be updated.</p>
+
+    <h2>Contact</h2>
+    <p>Yusuf Can Mercan · <a href="mailto:yarimdebriyaj@gmail.com">yarimdebriyaj@gmail.com</a></p>
+  </section>
+</main>
+</body>
+</html>
