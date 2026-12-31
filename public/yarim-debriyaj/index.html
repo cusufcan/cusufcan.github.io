@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yarım Debriyaj</title>
+<meta name="description" content="Yokuşta kalkış oyunu. Debriyajı yarıda tut, gazı ver, arkandaki kamyona kaçırma.">
+<meta property="og:title" content="Yarım Debriyaj">
+<meta property="og:description" content="Yokuşta kalk, kamyona kaçırma.">
+<meta property="og:image" content="https://cusufcan.github.io/yarim-debriyaj/paylas.png">
+<meta property="og:url" content="https://cusufcan.github.io/yarim-debriyaj/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0b17">
+<link rel="icon" href="ikon.png">
+<link rel="apple-touch-icon" href="ikon.png">
+<style>
+@font-face { font-family: Barlow; font-weight: 600; src: url(BarlowCondensed-SemiBold.ttf); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 800; src: url(BarlowCondensed-ExtraBold.ttf); font-display: swap; }
+:root { --gece: #0d0b17; --murekkep: #1a1726; --mor: #4a2873; --sari: #ffd35c; --yazi: #f6f2ff; --soluk: #c5bcdb; --egim: -9deg; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--murekkep); color: var(--yazi); font: 600 1.25rem/1.4 Barlow, "Arial Narrow", system-ui, sans-serif; }
+h2 { font-weight: 800; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+button, a { font: inherit; color: inherit; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--sari); outline-offset: 4px; border-radius: 6px; }
+html[lang=tr] [data-d=en], html[lang=en] [data-d=tr] { display: none !important; }
+
+.ust { position: relative; overflow: hidden; min-height: clamp(660px, 100svh, 960px); background: linear-gradient(var(--gece), #1b1544 45%, var(--mor) 78%); text-align: center; padding: 20px 20px 0; }
+.dil { position: absolute; z-index: 3; top: 12px; right: 12px; min-width: 48px; min-height: 48px; border: 0; background: none; color: var(--soluk); cursor: pointer; }
+.logo { width: min(66vw, 38svh, 340px); height: auto; margin: 0 auto; display: block; }
+.vaat { font-weight: 800; font-size: clamp(1.75rem, 7vw, 2.6rem); line-height: 1.08; margin: 4px 0 18px; }
+.indir { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 10px 28px; border-radius: 14px; background: var(--sari); color: var(--murekkep); font-weight: 800; font-size: 1.5rem; line-height: 1.1; text-decoration: none; }
+.indir:active { transform: translateY(2px); }
+.indir.bekle { background: var(--murekkep); color: var(--yazi); }
+.not { color: var(--soluk); margin-top: 10px; }
+
+.yokus { position: absolute; left: -10%; right: -10%; bottom: -150px; height: 300px; background: var(--murekkep); transform: rotate(var(--egim)); }
+.yokus::before { content: ""; position: absolute; inset: 14px 0 auto; height: 58px; background: repeating-linear-gradient(118deg, var(--sari) 0 44px, transparent 44px 104px); }
+.araba { position: absolute; bottom: calc(100% - 7px); left: 16%; width: min(54vw, 430px); height: auto; transform: rotate(8deg); }
+.lamba { position: absolute; bottom: 100%; right: 17%; width: clamp(54px, 15vw, 92px); height: auto; transform: rotate(9deg); transform-origin: 50% 100%; overflow: visible; }
+.lamba .isik { opacity: .32; }
+html:not(.yayinda) .kirmizi, html.yayinda .yesil { opacity: 1; filter: drop-shadow(0 0 14px currentColor); }
+
+.ekranlar { padding: 72px 0 56px; }
+.ekranlar h2, .son h2 { padding: 0 20px; text-align: center; }
+.serit { display: flex; gap: 18px; list-style: none; margin: 28px 0 0; padding: 4px max(20px, calc(50vw - 560px)) 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 20px; }
+.serit li { flex: 0 0 min(66vw, 250px); scroll-snap-align: start; }
+.serit img { display: block; width: 100%; height: auto; border-radius: 18px; border: 3px solid #37314d; }
+.serit p { margin-top: 10px; line-height: 1.25; }
+
+.son { background: linear-gradient(#1b1544, var(--mor)); padding: 64px 20px; text-align: center; }
+.son .sayilar { margin: 14px auto 26px; color: var(--yazi); max-width: 34ch; }
+footer { padding: 28px 20px 40px; text-align: center; color: var(--soluk); }
+footer a { display: inline-block; padding: 12px 8px; }
+
+@media (min-width: 900px) and (min-height: 600px) {
+  .ust { padding-top: 36px; }
+  .yokus { bottom: -190px; height: 400px; }
+  .araba { left: 14%; width: min(27vw, 430px); }
+  .lamba { right: 16%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .araba { animation: gel .9s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes gel { from { translate: -46vw 0; } }
+}
+</style>
+</head>
+<body>
+<header class="ust">
+  <button class="dil" type="button" id="dil"><span data-d="tr" lang="en">English</span><span data-d="en" lang="tr">Türkçe</span></button>
+  <h1 style="margin:0"><img class="logo" data-d="tr" src="logo-tr.webp" width="760" height="702" alt="Yarım Debriyaj"><img class="logo" data-d="en" src="logo-en.webp" width="760" height="702" alt="Half Clutch"></h1>
+  <p class="vaat"><span data-d="tr">Yokuşta kalk,<br>kamyona kaçırma.</span><span data-d="en">Pull off on the hill.<br>Mind the truck.</span></p>
+  <div class="yer"></div>
+  <div class="yokus" aria-hidden="true">
+    <img class="araba" src="araba.webp" alt="">
+    <svg class="lamba" viewBox="0 0 92 250"><rect x="37" y="180" width="18" height="76" fill="#6d6787" stroke="#1a1726" stroke-width="7"/><rect x="5" y="5" width="82" height="190" rx="24" fill="#3a3355" stroke="#1a1726" stroke-width="9"/><circle class="isik kirmizi" cx="46" cy="46" r="21" fill="#ff5a4a" color="#ff5a4a"/><circle class="isik" cx="46" cy="100" r="21" fill="#ffc531"/><circle class="isik yesil" cx="46" cy="154" r="21" fill="#3ee27e" color="#3ee27e"/></svg>
+  </div>
+</header>
+
+<main>
+  <section class="ekranlar">
+    <h2><span data-d="tr">Debriyajı yarıda tut</span><span data-d="en">Hold the clutch halfway</span></h2>
+    <ul class="serit" tabindex="0" aria-label="Oyundan ekranlar">
+      <li><img src="kalkis.webp" width="540" height="1170" alt=""><p><span data-d="tr">Yarıda tut, freni bırak, gaz ver.</span><span data-d="en">Hold halfway, release the brake, add gas.</span></p></li>
+      <li><img src="geri.webp" width="540" height="1170" alt=""><p><span data-d="tr">Geç kalırsan kamyona 13 santim.</span><span data-d="en">Too slow, and the truck is 13 cm away.</span></p></li>
+      <li><img src="carsi.webp" width="540" height="1170" alt="" loading="lazy"><p><span data-d="tr">Çarşıda ikinci vites gelir.</span><span data-d="en">The market street brings second gear.</span></p></li>
+      <li><img src="bogaz.webp" width="540" height="1170" alt="" loading="lazy"><p><span data-d="tr">Boğaz'da yokuş dikleşir.</span><span data-d="en">By the Bosphorus, the hills get steeper.</span></p></li>
+      <li><img src="kar.webp" width="540" height="1170" alt="" loading="lazy"><p><span data-d="tr">Karda az gaz ver, yoksa kayarsın.</span><span data-d="en">Go easy on the gas in the snow.</span></p></li>
+      <li><img src="atolye.webp" width="540" height="1170" alt="" loading="lazy"><p><span data-d="tr">Kazandığınla soba borusu egzoz tak.</span><span data-d="en">Spend your winnings on a stovepipe exhaust.</span></p></li>
+    </ul>
+  </section>
+  <section class="son">
+    <h2><span data-d="tr">Kaç ışık dayanırsın?</span><span data-d="en">How many lights can you last?</span></h2>
+    <p class="sayilar"><span data-d="tr">4 sokak, 10 araba, 12 ayak ve arkanda hep aynı sabırsız kamyoncu.</span><span data-d="en">4 streets, 10 cars, 12 pairs of feet and one impatient trucker behind you.</span></p>
+    <div class="yer"></div>
+  </section>
+</main>
+<footer>
+  <a href="mailto:yarimdebriyaj@gmail.com">yarimdebriyaj@gmail.com</a>
+</footer>
+
+<script>
+// Oyun Google Play'e çıkınca true yap: ışık yeşile döner, indirme düğmesi açılır.
+const YAYINDA = false;
+const PAKET = 'com.mercan.yarimdebriyaj';
+// Profil bağlantıları: Instagram'da ?k=ig, TikTok'ta ?k=tt. İndirmenin nereden geldiği Play Console'da görünür.
+const KAYNAK = { ig: 'instagram', tt: 'tiktok' }[new URLSearchParams(location.search).get('k')] || 'site';
+const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const iki = (tr, en) => `<span data-d="tr">${tr}</span><span data-d="en">${en}</span>`;
+
+function kur(yayinda) {
+  document.documentElement.classList.toggle('yayinda', yayinda);
+  const adres = `https://play.google.com/store/apps/details?id=${PAKET}&referrer=${encodeURIComponent(`utm_source=${KAYNAK}&utm_medium=profil`)}`;
+  let icerik;
+  if (iphone) icerik = `<p class="indir bekle">${iki('iPhone sürümü yakında', 'Coming soon to iPhone')}</p>` + (yayinda ? `<p class="not">${iki('Android için Google Play\'de.', 'Out now for Android on Google Play.')}</p>` : '');
+  else if (yayinda) icerik = `<a class="indir" href="${adres}">${iki('Google Play\'den indir', 'Get it on Google Play')}</a><p class="not">${iki('Ücretsiz, reklam içerir.', 'Free, contains ads.')}</p>`;
+  else icerik = `<p class="indir bekle">${iki('Google Play\'de yakında', 'Coming soon to Google Play')}</p>`;
+  document.querySelectorAll('.yer').forEach(y => y.innerHTML = icerik);
+}
+function dil(d) {
+  document.documentElement.lang = d;
+  document.title = d === 'tr' ? 'Yarım Debriyaj' : 'Half Clutch';
+}
+let secili = navigator.language.startsWith('tr') ? 'tr' : 'en';
+try { secili = localStorage.getItem('yd-dil') || secili; } catch {}
+dil(secili);
+document.getElementById('dil').onclick = () => {
+  secili = secili === 'tr' ? 'en' : 'tr';
+  dil(secili);
+  try { localStorage.setItem('yd-dil', secili); } catch {}
+};
+kur(YAYINDA);
+</script>
+</body>
+</html>
