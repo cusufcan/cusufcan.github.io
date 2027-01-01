@@ -41,18 +41,22 @@
     </ul>
 
     <h2>Telefonunda kalanlar</h2>
-    <p>Paran, arabaların, rekorun, ayarların ve gizlediğin oyuncular oyunun kendi dosyasında, telefonunda durur. Oyunu kaldırınca silinir.</p>
+    <p>Paran, arabaların, rekorun, ayarların ve gizlediğin oyuncular oyunun kendi dosyasında, telefonunda durur. Oyunu kaldırınca telefonundan silinir; sıralama kaydın durur.</p>
 
     <h2>Sıralama (isteğe bağlı)</h2>
-    <p>Listeye katılırsan ya da bir adı şikâyet edersen Google Firebase senin için rastgele bir kimlik numarası açar. Bu numara adına, e-postana ya da Google hesabına bağlı değildir. Katılınca şunlar kaydedilir:</p>
+    <p>Listeye katılırsan ya da bir adı şikâyet edersen Google Firebase senin için rastgele bir kimlik numarası açar. Oyunu silip yeniden yüklersen kaydın geri gelsin diye bu numara telefonuna bağlanır: oyun, Android'in yalnız bu oyuna verdiği cihaz numarasından geri çevrilemeyen bir giriş bilgisi üretir ve Firebase'e onu gönderir. Cihaz numarasının kendisi gönderilmez. Bu bilgi adına, gerçek e-postana ya da Google hesabına bağlı değildir ve reklam için kullanılmaz.</p>
+    <p>Sıralama ekranını ilk açtığında, katılmasan da, eski kaydın var mı diye bir kez sorulur. Telefona bağlama 1.1.0 sürümüyle geldi; daha önce katıldıysan kimlik numaran, güncellemeden sonra oyunu internete bağlıyken açınca telefonuna bağlanır.</p>
+    <p>Katılınca şunlar kaydedilir:</p>
     <ul>
       <li>yazdığın takma ad,</li>
       <li>rastgele kimlik numaran,</li>
+      <li>telefonunun türü (Android ya da iPhone),</li>
+      <li>aynı adı başkası alamasın diye adının sana ayrıldığı bilgisi (ad ve kimlik numaran),</li>
       <li>en uzun koşunun metresi, geçtiğin ışık sayısı ve süresi,</li>
       <li>kaydın yazıldığı zaman,</li>
       <li>adının aldığı şikâyet sayısı.</li>
     </ul>
-    <p>Oyundaki listede takma ad, metre ve ışık görünür. Kaydın öbür bilgileri oyunda gösterilmez, ama liste herkese açık olduğu için teknik olarak okunabilir. Gerçek adını, telefonunu ya da adresini takma ad olarak yazma.</p>
+    <p>Oyundaki listede takma ad, telefon türü, metre ve ışık görünür. Kaydın öbür bilgileri oyunda gösterilmez, ama liste herkese açık olduğu için teknik olarak okunabilir. Gerçek adını, telefonunu ya da adresini takma ad olarak yazma.</p>
     <p>Bir adı şikâyet edersen iki rastgele kimlik numarası (seninki ve şikâyet ettiğin kaydınki) ile şikâyetin zamanı saklanır. Böylece aynı kişi aynı kaydı bir kez şikâyet edebilir. Şikâyetler adı kendiliğinden gizlemez; şikâyet alan adlara biz bakarız, kurallara uymayanı gizleyebilir ya da silebiliriz.</p>
     <p>Bu kayıtlar Google Cloud Firestore'da, Frankfurt'ta (Almanya) tutulur. Sıralama kaydın sen silene ya da biz kaldırana kadar durur.</p>
     <p>Kimlik numarasını açan Firebase Authentication, kötüye kullanımı önlemek için IP adresini ve bağlanan yazılımın bilgisini de işler. Google'ın açıklamasına göre IP adresi birkaç hafta tutulur ve bu hizmet yalnız ABD'de çalışır.</p>
@@ -75,13 +79,13 @@
     <p><strong>Reklam kimliği:</strong> Android ayarlarındaki reklam bölümünden kimliğini sıfırlayabilir ya da silebilirsin.</p>
 
     <h2>İnternet bağlantısı</h2>
-    <p>Sıralamayı açınca, istatistik gönderilince ya da reklam yüklenince telefonun Google sunucularına bağlanır. Her internet bağlantısında olduğu gibi IP adresin karşı tarafa ulaşır. Biz IP adresini kaydetmeyiz. Bağlantılar şifrelidir. Oyun internetsiz de oynanır.</p>
+    <p>Sıralamayı açınca, sıralama kaydın güncellenince, istatistik gönderilince ya da reklam yüklenince telefonun Google sunucularına bağlanır. Her internet bağlantısında olduğu gibi IP adresin karşı tarafa ulaşır. Biz IP adresini kaydetmeyiz. Bağlantılar şifrelidir. Oyun internetsiz de oynanır.</p>
 
     <h2>Mağaza puanlaması</h2>
     <p>Oyun ara sıra Google Play'in puanlama penceresini isteyebilir. Pencere Google'ındır; puan verip vermediğin oyuna bildirilmez.</p>
 
     <h2>Verilerini silme</h2>
-    <p>Sıralama kaydını oyunun içinden silebilirsin: <strong>Sıralama</strong>, <strong>Kaydımı sil</strong>, <strong>Sil</strong>. Oyunu kaldırdıysan bize yaz. Adımlar, neyin silindiği ve neyin kaldığı <a href="delete.html#tr">silme sayfasında</a>.</p>
+    <p>Sıralama kaydını oyunun içinden silebilirsin: <strong>Sıralama</strong>, <strong>Kaydımı sil</strong>, <strong>Sil</strong>. Oyunu kaldırdıysan aynı telefona yeniden kurup silebilir ya da bize yazabilirsin. Adımlar, neyin silindiği ve neyin kaldığı <a href="delete.html#tr">silme sayfasında</a>.</p>
 
     <h2>Hakların</h2>
     <p>Sıralamaya katılırken verdiğin onayı kaydını silerek geri alabilirsin. Yaşadığın ülkenin yasasına göre verilerini görmeyi, düzeltmeyi, silmeyi isteme ve veri koruma kurumuna şikâyet hakkın olabilir. İsteğin için <a href="mailto:yarimdebriyaj@gmail.com">yarimdebriyaj@gmail.com</a> adresine yaz.</p>
@@ -113,18 +117,22 @@
     </ul>
 
     <h2>What stays on your phone</h2>
-    <p>Your money, cars, best run, settings and blocked players are kept in the game's own file on your phone. Uninstalling the game removes them.</p>
+    <p>Your money, cars, best run, settings and blocked players are kept in the game's own file on your phone. Uninstalling the game removes them from your phone; your leaderboard entry stays.</p>
 
     <h2>Leaderboard (optional)</h2>
-    <p>If you join the leaderboard or report a name, Google Firebase creates a random ID for you. It is not linked to your name, email or Google account. When you join, we store:</p>
+    <p>If you join the leaderboard or report a name, Google Firebase creates a random ID for you. So that your entry comes back if you reinstall the game, this ID is linked to your phone: the game turns the device number that Android gives only to this game into sign-in details that can't be turned back into that number, and sends those to Firebase. The device number itself is not sent. These details are not linked to your name, real email or Google account and are not used for ads.</p>
+    <p>The first time you open the leaderboard, the game checks once whether you have an earlier entry, even if you don't join. Linking to the phone came with version 1.1.0; if you joined before that, your ID is linked when you open the updated game while online.</p>
+    <p>When you join, we store:</p>
     <ul>
       <li>the nickname you type,</li>
       <li>your random ID,</li>
+      <li>your phone type (Android or iPhone),</li>
+      <li>a record that your name is taken, so nobody else can use it (the name and your ID),</li>
       <li>the distance, number of lights and duration of your longest run,</li>
       <li>the time the entry was saved,</li>
       <li>how many times your name was reported.</li>
     </ul>
-    <p>The list in the game shows nickname, distance and lights. The rest of the entry isn't shown in the game, but because the list is public it can technically be read. Don't use your real name, phone number or address as your nickname.</p>
+    <p>The list in the game shows nickname, phone type, distance and lights. The rest of the entry isn't shown in the game, but because the list is public it can technically be read. Don't use your real name, phone number or address as your nickname.</p>
     <p>If you report a name, we store two random IDs (yours and that of the entry you reported) and the time of the report. This is how one person can report the same entry only once. Reports don't hide a name automatically; we review reported names and may hide or remove those that break the rules.</p>
     <p>These records are kept in Google Cloud Firestore in Frankfurt, Germany. Your leaderboard entry stays until you delete it or we remove it.</p>
     <p>Firebase Authentication, which creates the ID, also processes your IP address and information about the connecting software to prevent abuse. According to Google, IP addresses are kept for a few weeks and this service runs only in the United States.</p>
@@ -147,13 +155,13 @@
     <p><strong>Advertising ID:</strong> you can reset or delete it in the ads section of your Android settings.</p>
 
     <h2>Internet connection</h2>
-    <p>When you open the leaderboard, when statistics are sent or when an ad loads, your phone connects to Google's servers. As with any internet connection, your IP address reaches the other side. We don't record IP addresses. Connections are encrypted. The game also works offline.</p>
+    <p>When you open the leaderboard, when your entry is updated, when statistics are sent or when an ad loads, your phone connects to Google's servers. As with any internet connection, your IP address reaches the other side. We don't record IP addresses. Connections are encrypted. The game also works offline.</p>
 
     <h2>Store rating</h2>
     <p>The game may occasionally ask Google Play to show its rating window. The window belongs to Google, and the game isn't told whether you left a rating.</p>
 
     <h2>Deleting your data</h2>
-    <p>You can delete your leaderboard entry in the game: <strong>Leaderboard</strong>, <strong>Delete my entry</strong>, <strong>Delete</strong>. If you have uninstalled the game, write to us. The steps, what is deleted and what remains are on the <a href="delete.html#en">deletion page</a>.</p>
+    <p>You can delete your leaderboard entry in the game: <strong>Leaderboard</strong>, <strong>Delete my entry</strong>, <strong>Delete</strong>. If you have uninstalled the game, you can reinstall it on the same phone and delete the entry, or write to us. The steps, what is deleted and what remains are on the <a href="delete.html#en">deletion page</a>.</p>
 
     <h2>Your rights</h2>
     <p>You can withdraw the consent you gave when joining the leaderboard by deleting your entry. Depending on the law where you live, you may have the right to ask to see, correct or delete your data, and to complain to your data protection authority. To make a request, write to <a href="mailto:yarimdebriyaj@gmail.com">yarimdebriyaj@gmail.com</a>.</p>
