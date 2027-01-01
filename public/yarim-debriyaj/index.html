@@ -2,138 +2,99 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yarım Debriyaj</title>
-<meta name="description" content="Yokuşta kalkış oyunu. Debriyajı yarıda tut, gazı ver, arkandaki kamyona kaçırma.">
+<meta name="description" content="Yokuşta kalkış oyunu. Google Play'de ücretsiz.">
 <meta property="og:title" content="Yarım Debriyaj">
-<meta property="og:description" content="Yokuşta kalk, kamyona kaçırma.">
+<meta property="og:description" content="Yokuşta kalkış oyunu. Google Play'de ücretsiz.">
 <meta property="og:image" content="https://cusufcan.github.io/yarim-debriyaj/paylas.png">
 <meta property="og:url" content="https://cusufcan.github.io/yarim-debriyaj/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0d0b17">
-<link rel="icon" href="ikon.png">
-<link rel="apple-touch-icon" href="ikon.png">
+<meta name="theme-color" content="#0d0b2a">
+<link rel="icon" href="ikon.webp">
+<script>
+// Resim havuzu: her açılışta rastgele biri, bir öncekinden farklı. Dosyalar sahne/ içinde; -genis olan yatay ekranda açılır.
+const SAHNELER = ['bogaz-dolmus', 'bogaz-rumeli', 'bogaz-uludag', 'carsi-beyoglu', 'carsi-dolmus', 'carsi-duble', 'kar-binboga', 'kar-kerkenez', 'kilpayi', 'levha-damat', 'levha-fiyat', 'levha-hali', 'mahalle-atmaca', 'mahalle-murtaza'];
+let onceki; try { onceki = localStorage.getItem('yd-sahne'); } catch {}
+const secenek = SAHNELER.filter(s => s !== onceki);
+const sahne = secenek[Math.floor(Math.random() * secenek.length)];
+try { localStorage.setItem('yd-sahne', sahne); } catch {}
+for (const ek of ['', '-genis']) document.documentElement.style.setProperty('--sahne' + ek, `url(sahne/${sahne}${ek}.webp)`);
+</script>
 <style>
 @font-face { font-family: Barlow; font-weight: 600; src: url(BarlowCondensed-SemiBold.ttf); font-display: swap; }
 @font-face { font-family: Barlow; font-weight: 800; src: url(BarlowCondensed-ExtraBold.ttf); font-display: swap; }
-:root { --gece: #0d0b17; --murekkep: #1a1726; --mor: #4a2873; --sari: #ffd35c; --yazi: #f6f2ff; --soluk: #c5bcdb; --egim: -9deg; }
+/* --sahne: betik çalışmazsa görünen resim */
+:root { --sahne: url(sahne/bogaz-rumeli.webp); --sahne-genis: url(sahne/bogaz-rumeli-genis.webp); --gece: #0d0b2a; --yazi: #f6f2ff; --sari: #ffc531; --plaka: #f4f3ee; --serit: #0b3fa8; }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--murekkep); color: var(--yazi); font: 600 1.25rem/1.4 Barlow, "Arial Narrow", system-ui, sans-serif; }
-h2 { font-weight: 800; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; margin: 0; text-wrap: balance; }
-p { margin: 0; text-wrap: pretty; }
-button, a { font: inherit; color: inherit; touch-action: manipulation; }
-:focus-visible { outline: 3px solid var(--sari); outline-offset: 4px; border-radius: 6px; }
-html[lang=tr] [data-d=en], html[lang=en] [data-d=tr] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: var(--gece); }
+body { margin: 0; color: var(--yazi); font: 600 1.125rem/1.35 Barlow, "Arial Narrow", system-ui, sans-serif; }
+a { color: inherit; touch-action: manipulation; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--sari); outline-offset: 3px; border-radius: 8px; }
 
-.ust { position: relative; overflow: hidden; min-height: clamp(660px, 100svh, 960px); background: linear-gradient(var(--gece), #1b1544 45%, var(--mor) 78%); text-align: center; padding: 20px 20px 0; }
-.dil { position: absolute; z-index: 3; top: 12px; right: 12px; min-width: 48px; min-height: 48px; border: 0; background: none; color: var(--soluk); cursor: pointer; }
-.logo { width: min(66vw, 38svh, 340px); height: auto; margin: 0 auto; display: block; }
-.vaat { font-weight: 800; font-size: clamp(1.75rem, 7vw, 2.6rem); line-height: 1.08; margin: 4px 0 18px; }
-.indir { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 10px 28px; border-radius: 14px; background: var(--sari); color: var(--murekkep); font-weight: 800; font-size: 1.5rem; line-height: 1.1; text-decoration: none; }
-.indir:active { transform: translateY(2px); }
-.indir.bekle { background: var(--murekkep); color: var(--yazi); }
-.not { color: var(--soluk); margin-top: 10px; }
+/* Bütün ekran tek sahne: oyunun kendi görüntüsü. Üstü logo, altı düğmeler için koyulaşır. */
+.ekran { display: flex; flex-direction: column; justify-content: space-between; align-items: center; min-height: 100vh; min-height: 100svh; padding: clamp(14px, 4.5svh, 52px) 20px calc(6px + env(safe-area-inset-bottom));
+  background: linear-gradient(rgb(13 9 33 / .78), rgb(13 9 33 / .6) 26%, rgb(13 9 33 / 0) 46%, rgb(13 9 33 / 0) 62%, rgb(13 9 33 / .72) 80%, rgb(13 9 33 / .9)), var(--gece) var(--sahne) 50% 50% / cover no-repeat; }
+@media (min-aspect-ratio: 1/1) { .ekran { background-image: linear-gradient(rgb(13 9 33 / .7), rgb(13 9 33 / .5) 26%, rgb(13 9 33 / 0) 46%, rgb(13 9 33 / 0) 60%, rgb(13 9 33 / .6) 76%, rgb(13 9 33 / .88)), var(--sahne-genis); } }
+h1 { position: relative; width: min(66vw, 300px, 33svh); margin: 0; }
+h1 img { display: block; width: 100%; height: auto; }
+.isik { position: absolute; width: 8.5%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; opacity: 0; background: currentColor; box-shadow: 0 0 22px 5px currentColor; }
+.k { left: 68.68%; top: 10.28%; color: #ff5a4a; } .s { left: 68.68%; top: 25.94%; color: #ffc531; } .y { left: 68.68%; top: 41.6%; color: #3ee27e; opacity: 1; }
 
-.yokus { position: absolute; left: -10%; right: -10%; bottom: -150px; height: 300px; background: var(--murekkep); transform: rotate(var(--egim)); }
-.yokus::before { content: ""; position: absolute; inset: 14px 0 auto; height: 58px; background: repeating-linear-gradient(118deg, var(--sari) 0 44px, transparent 44px 104px); }
-.araba { position: absolute; bottom: calc(100% - 7px); left: 16%; width: min(54vw, 430px); height: auto; transform: rotate(8deg); }
-.lamba { position: absolute; bottom: 100%; right: 17%; width: clamp(54px, 15vw, 92px); height: auto; transform: rotate(9deg); transform-origin: 50% 100%; overflow: visible; }
-.lamba .isik { opacity: .32; }
-html:not(.yayinda) .kirmizi, html.yayinda .yesil { opacity: 1; filter: drop-shadow(0 0 14px currentColor); }
+.alt { width: min(100%, 420px); text-align: center; }
+.rozet { display: block; width: min(74%, 272px); margin: 0 auto; }
+.rozet img { display: block; width: 100%; height: auto; }
+.baslik { font-weight: 800; font-size: 1.75rem; line-height: 1.1; }
+.not { color: var(--yazi); margin-top: 4px; }
 
-.ekranlar { padding: 72px 0 56px; }
-.ekranlar h2, .son h2 { padding: 0 20px; text-align: center; }
-.serit { display: flex; gap: 18px; list-style: none; margin: 28px 0 0; padding: 4px max(20px, calc(50vw - 560px)) 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 20px; }
-.serit li { flex: 0 0 min(66vw, 250px); scroll-snap-align: start; }
-.serit img { display: block; width: 100%; height: auto; border-radius: 18px; border: 3px solid #37314d; }
-.serit p { margin-top: 10px; line-height: 1.25; }
+/* Hesaplar: iki plaka */
+.plakalar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.plaka { display: flex; height: 54px; overflow: hidden; border: 3px solid #0d0b16; border-radius: 8px; outline-offset: 3px; background: var(--plaka); color: #17151f; text-decoration: none; font-weight: 800; font-size: clamp(1.25rem, 6vw, 1.6rem); line-height: 1; }
+.plaka b { display: grid; place-items: center; flex: 0 0 38px; background: var(--serit); }
+.plaka svg { width: 22px; height: 22px; display: block; }
+.plaka span { margin: auto; }
+.rozet:active, .plaka:active { transform: translateY(2px); }
 
-.son { background: linear-gradient(#1b1544, var(--mor)); padding: 64px 20px; text-align: center; }
-.son .sayilar { margin: 14px auto 26px; color: var(--yazi); max-width: 34ch; }
-footer { padding: 28px 20px 40px; text-align: center; color: var(--soluk); }
-footer a { display: inline-block; padding: 12px 8px; }
+footer { margin-top: 4px; color: var(--yazi); font-size: 1rem; }
+footer a { display: inline-block; padding: 13px 8px; }
+[hidden] { display: none; }
 
-@media (min-width: 900px) and (min-height: 600px) {
-  .ust { padding-top: 36px; }
-  .yokus { bottom: -190px; height: 400px; }
-  .araba { left: 14%; width: min(27vw, 430px); }
-  .lamba { right: 16%; }
-}
+/* Açılışta ışık bir kez kırmızı, sarı, yeşil yanar. */
 @media (prefers-reduced-motion: no-preference) {
-  .araba { animation: gel .9s cubic-bezier(.2, .8, .3, 1) both; }
-  @keyframes gel { from { translate: -46vw 0; } }
+  .k { animation: yan .7s steps(1) .2s; } .s { animation: yan .5s steps(1) .9s; } .y { animation: bekle 1.4s steps(1); }
+  @keyframes yan { from, to { opacity: 1; } }
+  @keyframes bekle { from, to { opacity: 0; } }
 }
 </style>
 </head>
 <body>
-<header class="ust">
-  <button class="dil" type="button" id="dil"><span data-d="tr" lang="en">English</span><span data-d="en" lang="tr">Türkçe</span></button>
-  <h1 style="margin:0"><img class="logo" data-d="tr" src="logo-tr.webp" width="760" height="702" alt="Yarım Debriyaj"><img class="logo" data-d="en" src="logo-en.webp" width="760" height="702" alt="Half Clutch"></h1>
-  <p class="vaat"><span data-d="tr">Yokuşta kalk,<br>kamyona kaçırma.</span><span data-d="en">Pull off on the hill.<br>Mind the truck.</span></p>
-  <div class="yer"></div>
-  <div class="yokus" aria-hidden="true">
-    <img class="araba" src="araba.webp" alt="">
-    <svg class="lamba" viewBox="0 0 92 250"><rect x="37" y="180" width="18" height="76" fill="#6d6787" stroke="#1a1726" stroke-width="7"/><rect x="5" y="5" width="82" height="190" rx="24" fill="#3a3355" stroke="#1a1726" stroke-width="9"/><circle class="isik kirmizi" cx="46" cy="46" r="21" fill="#ff5a4a" color="#ff5a4a"/><circle class="isik" cx="46" cy="100" r="21" fill="#ffc531"/><circle class="isik yesil" cx="46" cy="154" r="21" fill="#3ee27e" color="#3ee27e"/></svg>
-  </div>
-</header>
-
-<main>
-  <section class="ekranlar">
-    <h2><span data-d="tr">Debriyajı yarıda tut</span><span data-d="en">Hold the clutch halfway</span></h2>
-    <ul class="serit" tabindex="0" aria-label="Oyundan ekranlar">
-      <li><img src="kalkis.webp" width="540" height="1170" alt=""><p><span data-d="tr">Yarıda tut, freni bırak, gaz ver.</span><span data-d="en">Hold halfway, release the brake, add gas.</span></p></li>
-      <li><img src="geri.webp" width="540" height="1170" alt=""><p><span data-d="tr">Geç kalırsan kamyona 13 santim.</span><span data-d="en">Too slow, and the truck is 13 cm away.</span></p></li>
-      <li><img src="carsi.webp" width="540" height="1170" alt="" loading="lazy"><p><span data-d="tr">Çarşıda ikinci vites gelir.</span><span data-d="en">The market street brings second gear.</span></p></li>
-      <li><img src="bogaz.webp" width="540" height="1170" alt="" loading="lazy"><p><span data-d="tr">Boğaz'da yokuş dikleşir.</span><span data-d="en">By the Bosphorus, the hills get steeper.</span></p></li>
-      <li><img src="kar.webp" width="540" height="1170" alt="" loading="lazy"><p><span data-d="tr">Karda az gaz ver, yoksa kayarsın.</span><span data-d="en">Go easy on the gas in the snow.</span></p></li>
-      <li><img src="atolye.webp" width="540" height="1170" alt="" loading="lazy"><p><span data-d="tr">Kazandığınla soba borusu egzoz tak.</span><span data-d="en">Spend your winnings on a stovepipe exhaust.</span></p></li>
+<div class="ekran">
+  <h1><img src="logo.webp" width="760" height="613" alt="Yarım Debriyaj"><i class="isik k"></i><i class="isik s"></i><i class="isik y"></i></h1>
+  <main class="alt">
+    <div id="android">
+      <a class="rozet" data-play href="https://play.google.com/store/apps/details?id=com.mercan.yarimdebriyaj"><img src="google-play.webp" width="646" height="250" alt="Google Play'den indirin"></a>
+    </div>
+    <div id="iphone" hidden>
+      <p class="baslik">iPhone sürümü yakında</p>
+      <p class="not">Çıkınca haberin olsun, takip et.</p>
+    </div>
+    <ul class="plakalar">
+      <li><a class="plaka" href="https://www.instagram.com/yarimdebriyajgame/"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff" stroke="none"/></svg></b><span>Instagram</span></a></li>
+      <li><a class="plaka" href="https://www.tiktok.com/@yarimdebriyajgame"><b><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></b><span>TikTok</span></a></li>
     </ul>
-  </section>
-  <section class="son">
-    <h2><span data-d="tr">Kaç ışık dayanırsın?</span><span data-d="en">How many lights can you last?</span></h2>
-    <p class="sayilar"><span data-d="tr">4 sokak, 10 araba, 12 ayak ve arkanda hep aynı sabırsız kamyoncu.</span><span data-d="en">4 streets, 10 cars, 12 pairs of feet and one impatient trucker behind you.</span></p>
-    <div class="yer"></div>
-  </section>
-</main>
-<footer>
-  <a data-d="tr" href="privacy.html#tr">Gizlilik</a><a data-d="en" href="privacy.html#en">Privacy</a>
-  <a data-d="tr" href="delete.html#tr">Kaydını sil</a><a data-d="en" href="delete.html#en">Delete your entry</a>
-  <a href="mailto:yarimdebriyaj@gmail.com">yarimdebriyaj@gmail.com</a>
-</footer>
-
+    <footer><a href="privacy.html#tr">Gizlilik</a><a href="delete.html#tr">Kaydını sil</a><a href="mailto:yarimdebriyaj@gmail.com">Bize yaz</a></footer>
+  </main>
+</div>
 <script>
-// Oyun Google Play'e çıkınca true yap: ışık yeşile döner, indirme düğmesi açılır.
-const YAYINDA = true;
-const PAKET = 'com.mercan.yarimdebriyaj';
 // Profil bağlantıları: Instagram'da ?k=ig, TikTok'ta ?k=tt. İndirmenin nereden geldiği Play Console'da görünür.
-const KAYNAK = { ig: 'instagram', tt: 'tiktok' }[new URLSearchParams(location.search).get('k')] || 'site';
-const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const iki = (tr, en) => `<span data-d="tr">${tr}</span><span data-d="en">${en}</span>`;
-
-function kur(yayinda) {
-  document.documentElement.classList.toggle('yayinda', yayinda);
-  const adres = `https://play.google.com/store/apps/details?id=${PAKET}&referrer=${encodeURIComponent(`utm_source=${KAYNAK}&utm_medium=profil`)}`;
-  let icerik;
-  if (iphone) icerik = `<p class="indir bekle">${iki('iPhone sürümü yakında', 'Coming soon to iPhone')}</p>` + (yayinda ? `<p class="not">${iki('Android için Google Play\'de.', 'Out now for Android on Google Play.')}</p>` : '');
-  else if (yayinda) icerik = `<a class="indir" href="${adres}">${iki('Google Play\'den indir', 'Get it on Google Play')}</a><p class="not">${iki('Ücretsiz, reklam içerir.', 'Free, contains ads.')}</p>`;
-  else icerik = `<p class="indir bekle">${iki('Google Play\'de yakında', 'Coming soon to Google Play')}</p>`;
-  document.querySelectorAll('.yer').forEach(y => y.innerHTML = icerik);
+const kaynak = { ig: 'instagram', tt: 'tiktok' }[new URLSearchParams(location.search).get('k')] || 'site';
+for (const a of document.querySelectorAll('[data-play]')) a.href += '&referrer=' + encodeURIComponent(`utm_source=${kaynak}&utm_medium=profil`);
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+  document.getElementById('android').hidden = true;
+  document.getElementById('iphone').hidden = false;
 }
-function dil(d) {
-  document.documentElement.lang = d;
-  document.title = d === 'tr' ? 'Yarım Debriyaj' : 'Half Clutch';
-}
-let secili = navigator.language.startsWith('tr') ? 'tr' : 'en';
-try { secili = localStorage.getItem('yd-dil') || secili; } catch {}
-dil(secili);
-document.getElementById('dil').onclick = () => {
-  secili = secili === 'tr' ? 'en' : 'tr';
-  dil(secili);
-  try { localStorage.setItem('yd-dil', secili); } catch {}
-};
-kur(YAYINDA);
 </script>
 </body>
 </html>
