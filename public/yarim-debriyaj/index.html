@@ -2,99 +2,19 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yarım Debriyaj</title>
+<!-- Sayfa taşındı. ?k=ig / ?k=tt kaynağı yeni adrese aktarılır. privacy.html ve delete.html burada kalır: oyun ve Play Console bu adresleri kullanıyor. -->
+<script>location.replace('https://yarim-debriyaj.github.io/' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://yarim-debriyaj.github.io/"></noscript>
+<link rel="canonical" href="https://yarim-debriyaj.github.io/">
 <meta name="description" content="Yokuşta kalkış oyunu. Google Play'de ücretsiz.">
 <meta property="og:title" content="Yarım Debriyaj">
 <meta property="og:description" content="Yokuşta kalkış oyunu. Google Play'de ücretsiz.">
-<meta property="og:image" content="https://cusufcan.github.io/yarim-debriyaj/paylas.png">
-<meta property="og:url" content="https://cusufcan.github.io/yarim-debriyaj/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://yarim-debriyaj.github.io/paylas.png">
+<meta property="og:url" content="https://yarim-debriyaj.github.io/">
 <meta name="theme-color" content="#0d0b2a">
-<link rel="icon" href="ikon.webp">
-<script>
-// Resim havuzu: her açılışta rastgele biri, bir öncekinden farklı. Dosyalar sahne/ içinde; -genis olan yatay ekranda açılır.
-const SAHNELER = ['bogaz-dolmus', 'bogaz-rumeli', 'bogaz-uludag', 'carsi-beyoglu', 'carsi-dolmus', 'carsi-duble', 'kar-binboga', 'kar-kerkenez', 'kilpayi', 'levha-damat', 'levha-fiyat', 'levha-hali', 'mahalle-atmaca', 'mahalle-murtaza'];
-let onceki; try { onceki = localStorage.getItem('yd-sahne'); } catch {}
-const secenek = SAHNELER.filter(s => s !== onceki);
-const sahne = secenek[Math.floor(Math.random() * secenek.length)];
-try { localStorage.setItem('yd-sahne', sahne); } catch {}
-for (const ek of ['', '-genis']) document.documentElement.style.setProperty('--sahne' + ek, `url(sahne/${sahne}${ek}.webp)`);
-</script>
-<style>
-@font-face { font-family: Barlow; font-weight: 600; src: url(BarlowCondensed-SemiBold.ttf); font-display: swap; }
-@font-face { font-family: Barlow; font-weight: 800; src: url(BarlowCondensed-ExtraBold.ttf); font-display: swap; }
-/* --sahne: betik çalışmazsa görünen resim */
-:root { --sahne: url(sahne/bogaz-rumeli.webp); --sahne-genis: url(sahne/bogaz-rumeli-genis.webp); --gece: #0d0b2a; --yazi: #f6f2ff; --sari: #ffc531; --plaka: #f4f3ee; --serit: #0b3fa8; }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--gece); }
-body { margin: 0; color: var(--yazi); font: 600 1.125rem/1.35 Barlow, "Arial Narrow", system-ui, sans-serif; }
-a { color: inherit; touch-action: manipulation; }
-p { margin: 0; }
-:focus-visible { outline: 3px solid var(--sari); outline-offset: 3px; border-radius: 8px; }
-
-/* Bütün ekran tek sahne: oyunun kendi görüntüsü. Üstü logo, altı düğmeler için koyulaşır. */
-.ekran { display: flex; flex-direction: column; justify-content: space-between; align-items: center; min-height: 100vh; min-height: 100svh; padding: clamp(14px, 4.5svh, 52px) 20px calc(6px + env(safe-area-inset-bottom));
-  background: linear-gradient(rgb(13 9 33 / .78), rgb(13 9 33 / .6) 26%, rgb(13 9 33 / 0) 46%, rgb(13 9 33 / 0) 62%, rgb(13 9 33 / .72) 80%, rgb(13 9 33 / .9)), var(--gece) var(--sahne) 50% 50% / cover no-repeat; }
-@media (min-aspect-ratio: 1/1) { .ekran { background-image: linear-gradient(rgb(13 9 33 / .7), rgb(13 9 33 / .5) 26%, rgb(13 9 33 / 0) 46%, rgb(13 9 33 / 0) 60%, rgb(13 9 33 / .6) 76%, rgb(13 9 33 / .88)), var(--sahne-genis); } }
-h1 { position: relative; width: min(66vw, 300px, 33svh); margin: 0; }
-h1 img { display: block; width: 100%; height: auto; }
-.isik { position: absolute; width: 8.5%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; opacity: 0; background: currentColor; box-shadow: 0 0 22px 5px currentColor; }
-.k { left: 68.68%; top: 10.28%; color: #ff5a4a; } .s { left: 68.68%; top: 25.94%; color: #ffc531; } .y { left: 68.68%; top: 41.6%; color: #3ee27e; opacity: 1; }
-
-.alt { width: min(100%, 420px); text-align: center; }
-.rozet { display: block; width: min(74%, 272px); margin: 0 auto; }
-.rozet img { display: block; width: 100%; height: auto; }
-.baslik { font-weight: 800; font-size: 1.75rem; line-height: 1.1; }
-.not { color: var(--yazi); margin-top: 4px; }
-
-/* Hesaplar: iki plaka */
-.plakalar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
-.plaka { display: flex; height: 54px; overflow: hidden; border: 3px solid #0d0b16; border-radius: 8px; outline-offset: 3px; background: var(--plaka); color: #17151f; text-decoration: none; font-weight: 800; font-size: clamp(1.25rem, 6vw, 1.6rem); line-height: 1; }
-.plaka b { display: grid; place-items: center; flex: 0 0 38px; background: var(--serit); }
-.plaka svg { width: 22px; height: 22px; display: block; }
-.plaka span { margin: auto; }
-.rozet:active, .plaka:active { transform: translateY(2px); }
-
-footer { margin-top: 4px; color: var(--yazi); font-size: 1rem; }
-footer a { display: inline-block; padding: 13px 8px; }
-[hidden] { display: none; }
-
-/* Açılışta ışık bir kez kırmızı, sarı, yeşil yanar. */
-@media (prefers-reduced-motion: no-preference) {
-  .k { animation: yan .7s steps(1) .2s; } .s { animation: yan .5s steps(1) .9s; } .y { animation: bekle 1.4s steps(1); }
-  @keyframes yan { from, to { opacity: 1; } }
-  @keyframes bekle { from, to { opacity: 0; } }
-}
-</style>
+<style>body { background: #0d0b2a; color: #f6f2ff; font: 1.1rem system-ui, sans-serif; text-align: center; padding: 20vh 20px; } a { color: #ffc531; }</style>
 </head>
-<body>
-<div class="ekran">
-  <h1><img src="logo.webp" width="760" height="613" alt="Yarım Debriyaj"><i class="isik k"></i><i class="isik s"></i><i class="isik y"></i></h1>
-  <main class="alt">
-    <div id="android">
-      <a class="rozet" data-play href="https://play.google.com/store/apps/details?id=com.mercan.yarimdebriyaj"><img src="google-play.webp" width="646" height="250" alt="Google Play'den indirin"></a>
-    </div>
-    <div id="iphone" hidden>
-      <p class="baslik">iPhone sürümü yakında</p>
-      <p class="not">Çıkınca haberin olsun, takip et.</p>
-    </div>
-    <ul class="plakalar">
-      <li><a class="plaka" href="https://www.instagram.com/yarimdebriyajgame/"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff" stroke="none"/></svg></b><span>Instagram</span></a></li>
-      <li><a class="plaka" href="https://www.tiktok.com/@yarimdebriyajgame"><b><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></b><span>TikTok</span></a></li>
-    </ul>
-    <footer><a href="privacy.html#tr">Gizlilik</a><a href="delete.html#tr">Kaydını sil</a><a href="mailto:yarimdebriyaj@gmail.com">Bize yaz</a></footer>
-  </main>
-</div>
-<script>
-// Profil bağlantıları: Instagram'da ?k=ig, TikTok'ta ?k=tt. İndirmenin nereden geldiği Play Console'da görünür.
-const kaynak = { ig: 'instagram', tt: 'tiktok' }[new URLSearchParams(location.search).get('k')] || 'site';
-for (const a of document.querySelectorAll('[data-play]')) a.href += '&referrer=' + encodeURIComponent(`utm_source=${kaynak}&utm_medium=profil`);
-if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-  document.getElementById('android').hidden = true;
-  document.getElementById('iphone').hidden = false;
-}
-</script>
-</body>
+<body><p>Sayfa taşındı: <a href="https://yarim-debriyaj.github.io/">yarim-debriyaj.github.io</a></p></body>
 </html>
